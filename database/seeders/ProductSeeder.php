@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Models\ProductCategory;
 use App\Models\ProductVariant;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use RuntimeException;
 
@@ -60,6 +61,21 @@ class ProductSeeder extends Seeder
                     'is_active' => true,
                 ]);
             }
+        }
+
+        Cache::forget('applications:index:v1');
+        Cache::forget('applications:index:v2');
+        foreach (Application::pluck('slug') as $slug) {
+            Cache::forget('applications:show:v1:'.$slug);
+            Cache::forget('applications:show:v2:'.$slug);
+        }
+        Cache::forget('catalog:categories:v1');
+        Cache::forget('catalog:products:v1:all');
+        foreach (ProductCategory::pluck('slug') as $slug) {
+            Cache::forget('catalog:products:v1:category:'.sha1($slug));
+        }
+        foreach (Product::pluck('slug') as $slug) {
+            Cache::forget('catalog:product:v2:'.$slug);
         }
     }
 }

@@ -308,6 +308,92 @@
     ]
   },
   {
+    "slug": "fg-series",
+    "name": "FG Series",
+    "series_code": "FG / FCG",
+    "category_slug": "flow-controls",
+    "short_description": "Solenoid operated flow control valves with metered flow capacities from 4 to 500 L/min.",
+    "description": "The Yuken FG and FCG Series solenoid valves provide metered flow control across five frame sizes. Maximum operating pressure and minimum metered flow vary by model size.",
+    "image": "images/product/yuk-fg-series.webp",
+    "catalog_pdf": null,
+    "applications": [
+      {"slug":"automotive-transportation","relevance":"secondary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"construction-earth-moving-equipment","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"industrial-robots","relevance":"secondary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"machine-tools","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"manufacturing-machinery","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"plastic-processing-forming-machinery","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"power-generation","relevance":"secondary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"steel-plant-equipment","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."}
+    ],
+    "needs_review": true,
+    "reason": "No application-specific use is described in the supplied specification workbook; applications use the Flow Controls fallback matrix from the brief and need product documentation confirmation.",
+    "variants": [
+      {"model_code":"FG/FCG-01-4/8-*-11","specs":{"Max. metered flow capacity (L/min)":"4 / 8","Min. metered flow capacity (L/min)":"0.02 (0.04) ★","Max. operating pressure (MPa)":14,"Approx. mass (kg)":1.3}},
+      {"model_code":"FG/FCG-02-30-*-30","specs":{"Max. metered flow capacity (L/min)":30,"Min. metered flow capacity (L/min)":0.05,"Max. operating pressure (MPa)":21,"Approx. mass (kg)":3.8}},
+      {"model_code":"FG/FCG-03-125-*-30","specs":{"Max. metered flow capacity (L/min)":125,"Min. metered flow capacity (L/min)":0.2,"Max. operating pressure (MPa)":"Not specified in workbook","Approx. mass (kg)":7.9}},
+      {"model_code":"FG/FCG-06-250-*-30","specs":{"Max. metered flow capacity (L/min)":250,"Min. metered flow capacity (L/min)":2,"Max. operating pressure (MPa)":"Not specified in workbook","Approx. mass (kg)":23}},
+      {"model_code":"FG/FCG-10-500-*-30","specs":{"Max. metered flow capacity (L/min)":500,"Min. metered flow capacity (L/min)":4,"Max. operating pressure (MPa)":"Not specified in workbook","Approx. mass (kg)":52}}
+    ]
+  },
+  {
+    "slug": "mr-10",
+    "name": "MR-10 Module",
+    "series_code": "MR-10",
+    "category_slug": "modules",
+    "short_description": "MR-10 hydraulic module series with four model codes listed in the specification sheet.",
+    "description": "The supplied workbook lists four MR-10 model codes and maximum operating pressure and flow ratings where specified.",
+    "image": "images/product/yuk-mr-10.webp",
+    "catalog_pdf": null,
+    "applications": [
+      {"slug":"automotive-transportation","relevance":"secondary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"construction-earth-moving-equipment","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"industrial-robots","relevance":"secondary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"machine-tools","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"manufacturing-machinery","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"plastic-processing-forming-machinery","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"steel-plant-equipment","relevance":"secondary","note":"Category-level fallback from the brief; confirm against product documentation."}
+    ],
+    "needs_review": true,
+    "reason": "The MR-10 worksheet contains model specifications but no industry-use description; mappings use the Modules fallback matrix in the brief and need confirmation against product documentation.",
+    "variants": [
+      {"model_code":"MR*-10-A-30","specs":{"Max. operating pressure (MPa)":25,"Max. flow (L/min)":250}},
+      {"model_code":"MR*-10-B-30","specs":{"Max. operating pressure (MPa)":"Not specified in workbook","Max. flow (L/min)":800}},
+      {"model_code":"MR*-10-C-30","specs":{"Max. operating pressure (MPa)":"Not specified in workbook","Max. flow (L/min)":"Not specified in workbook"}},
+      {"model_code":"MR*-10-H-30","specs":{"Max. operating pressure (MPa)":"Not specified in workbook","Max. flow (L/min)":"Not specified in workbook"}}
+    ]
+  },
+  {
+    "slug": "bst-bsg-series",
+    "name": "BST / BSG Series",
+    "series_code": "BST / BSG",
+    "category_slug": "pressure-control-valves",
+    "short_description": "BST threaded connection and BSG sub-plate mounting models with pressure and flow ratings listed in the workbook.",
+    "description": "The BST/BSG worksheet lists three frame sizes, maximum operating pressure, pressure adjustment range, maximum flow, and approximate mass options.",
+    "image": "images/product/yuk-bst-bsg.webp",
+    "catalog_pdf": null,
+    "applications": [
+      {"slug":"automotive-transportation","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"construction-earth-moving-equipment","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"industrial-robots","relevance":"secondary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"machine-tools","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"manufacturing-machinery","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"plastic-processing-forming-machinery","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"power-generation","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"steel-plant-equipment","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."}
+    ],
+    "needs_review": true,
+    "reason": "The BST/BSG worksheet contains specifications but no industry-use description; application mapping uses the Pressure Control Valves fallback matrix in the brief and needs product documentation confirmation.",
+    "variants": [
+      {"model_code":"BST-03-*-*-*-*-48","specs":{"Connection type":"Threaded connection","Max. operating pressure (MPa)":25,"Pressure adjustment range (MPa)":"★–25","Max. flow (L/min)":100,"Approx. mass, double solenoid (kg)":7.1,"Approx. mass, single solenoid (kg)":6.6,"Approx. mass, with vent restrictor (kg)":7.6}},
+      {"model_code":"BST-06-*-*-*-*-48","specs":{"Connection type":"Threaded connection","Max. operating pressure (MPa)":25,"Pressure adjustment range (MPa)":"★–25","Max. flow (L/min)":200,"Approx. mass, double solenoid (kg)":7.1,"Approx. mass, single solenoid (kg)":6.6,"Approx. mass, with vent restrictor (kg)":7.6}},
+      {"model_code":"BST-10-*-*-*-*-48","specs":{"Connection type":"Threaded connection","Max. operating pressure (MPa)":25,"Pressure adjustment range (MPa)":"★–25","Max. flow (L/min)":400,"Approx. mass, double solenoid (kg)":10.8,"Approx. mass, single solenoid (kg)":10.3,"Approx. mass, with vent restrictor (kg)":11.3}},
+      {"model_code":"BSG-03-*-*-*-*-48","specs":{"Connection type":"Sub-plate mounting","Max. operating pressure (MPa)":25,"Pressure adjustment range (MPa)":"★–25","Max. flow (L/min)":100,"Approx. mass, double solenoid (kg)":6.8,"Approx. mass, single solenoid (kg)":6.3,"Approx. mass, with vent restrictor (kg)":7.3}},
+      {"model_code":"BSG-06-*-*-*-*-48","specs":{"Connection type":"Sub-plate mounting","Max. operating pressure (MPa)":25,"Pressure adjustment range (MPa)":"★–25","Max. flow (L/min)":200,"Approx. mass, double solenoid (kg)":7.7,"Approx. mass, single solenoid (kg)":7.2,"Approx. mass, with vent restrictor (kg)":8.2}},
+      {"model_code":"BSG-10-*-*-*-*-48","specs":{"Connection type":"Sub-plate mounting","Max. operating pressure (MPa)":25,"Pressure adjustment range (MPa)":"★–25","Max. flow (L/min)":400,"Approx. mass, double solenoid (kg)":11.0,"Approx. mass, single solenoid (kg)":10.5,"Approx. mass, with vent restrictor (kg)":11.5}}
+    ]
+  },
+  {
     "slug": "asr-series",
     "name": "ASR Series",
     "series_code": "ASR",
@@ -316,8 +402,18 @@
     "description": "The Yuken ASR Series combines flow control and pressure control with an AC servo motor. Models vary by power capacity, maximum flow, maximum operating pressure, motor output, cooling system, mass, and applicable controller.",
     "image": "images/product/yuk-asr-type.webp",
     "catalog_pdf": null,
-    "applications": [],
-    "needs_review": false,
+    "applications": [
+      {"slug":"automotive-transportation","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"construction-earth-moving-equipment","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"industrial-robots","relevance":"secondary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"machine-tools","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"manufacturing-machinery","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"plastic-processing-forming-machinery","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"power-generation","relevance":"secondary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"steel-plant-equipment","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."}
+    ],
+    "needs_review": true,
+    "reason": "The supplied specification data does not identify industry applications; mappings use the Pumps fallback matrix from the brief and need confirmation against product documentation.",
     "variants": [
       {
         "model_code": "ASR1-C",
@@ -546,8 +642,18 @@
     "description": "The A3H series is listed with seven model sizes. Specifications below are for petroleum-based oils; pressure and speed limits depend on operating conditions.",
     "image": "images/product/yuk-a3h.webp",
     "catalog_pdf": null,
-    "applications": [],
-    "needs_review": false,
+    "applications": [
+      {"slug":"automotive-transportation","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"construction-earth-moving-equipment","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"industrial-robots","relevance":"secondary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"machine-tools","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"manufacturing-machinery","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"plastic-processing-forming-machinery","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"power-generation","relevance":"secondary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"steel-plant-equipment","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."}
+    ],
+    "needs_review": true,
+    "reason": "The supplied specification data does not identify industry applications; mappings use the Pumps fallback matrix from the brief and need confirmation against product documentation.",
     "variants": [
       {
         "model_code": "A3H 16-＊R01KK-10",
@@ -658,8 +764,18 @@
     "description": "The Yuken CJT 3.5 MPa Series is listed with eight cylinder bore sizes and nine mounting types. The specification table includes pressure ratings, operating speed limits, and maximum stroke by bore.",
     "image": "images/product/yuk-cjt-35.webp",
     "catalog_pdf": null,
-    "applications": [],
-    "needs_review": false,
+    "applications": [
+      {"slug":"automotive-transportation","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"construction-earth-moving-equipment","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"industrial-robots","relevance":"secondary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"machine-tools","relevance":"secondary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"manufacturing-machinery","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"plastic-processing-forming-machinery","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"power-generation","relevance":"secondary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"steel-plant-equipment","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."}
+    ],
+    "needs_review": true,
+    "reason": "The supplied specification data does not identify industry applications; mappings use the Hydraulic Cylinders fallback matrix from the brief and need confirmation against product documentation.",
     "variants": [
       {
         "model_code": "CJT35−＊＊＊＊＊−＊＊＊−30",
@@ -717,8 +833,18 @@
     "description": "The PV2R Series is listed in four frame groups. This page compares model displacement, maximum operating pressure, pressure ratings by fluid type, shaft-speed ranges, and catalog page references for output flow and input power.",
     "image": "images/product/yuk-pv2r.webp",
     "catalog_pdf": null,
-    "applications": [],
-    "needs_review": false,
+    "applications": [
+      {"slug":"automotive-transportation","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"construction-earth-moving-equipment","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"industrial-robots","relevance":"secondary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"machine-tools","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"manufacturing-machinery","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"plastic-processing-forming-machinery","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"power-generation","relevance":"secondary","note":"Category-level fallback from the brief; confirm against product documentation."},
+      {"slug":"steel-plant-equipment","relevance":"primary","note":"Category-level fallback from the brief; confirm against product documentation."}
+    ],
+    "needs_review": true,
+    "reason": "The supplied specification data does not identify industry applications; mappings use the Pumps fallback matrix from the brief and need confirmation against product documentation.",
     "variants": [
       {
         "model_code": "PV2R1−6",
@@ -1086,6 +1212,145 @@
           "Pressure, water-glycol fluids (MPa)": 7,
           "Pressure, water-in-oil emulsions (MPa)": 7,
           "Pressure, phosphate esters (MPa)": 14
+        }
+      }
+    ]
+  },
+  {
+    "slug": "dsg-01",
+    "name": "DSG-01 Solenoid Valve",
+    "series_code": "DSG-01",
+    "category_slug": "solenoid-valves",
+    "short_description": "High-pressure, high-flow solenoid valves for industrial hydraulic systems.",
+    "description": "The Yuken DSG-01 series combines high operating pressure and flow with a compact valve body. The lineup includes standard, shockless, and 14 W low-wattage types; specifications vary by type and operating conditions.",
+    "image": "images/product/yuk-dsg-01.webp",
+    "catalog_pdf": null,
+    "applications": [
+      {
+        "slug": "machine-tools",
+        "relevance": "primary",
+        "note": "Indicative fit for machine-tool hydraulic circuits; confirm the complete model code, hydraulic symbol, pressure, flow, and duty cycle before selection."
+      },
+      {
+        "slug": "manufacturing-machinery",
+        "relevance": "primary",
+        "note": "Indicative fit for industrial machinery using hydraulic directional control; confirm circuit and operating requirements before selection."
+      },
+      {
+        "slug": "plastic-processing-forming-machinery",
+        "relevance": "primary",
+        "note": "Indicative fit for hydraulic plastic-processing or forming equipment; verify the required flow, pressure, spool, and changeover conditions."
+      }
+    ],
+    "needs_review": true,
+    "reason": "Industry applications are indicative matches inferred from the valve function; confirm them against the machine circuit and operating requirements.",
+    "variants": [
+      {
+        "model_code": "DSG−01−3C＊−＊−70",
+        "slug": "dsg-01-standard-3c",
+        "specs": {
+          "Valve type": "Standard",
+          "Maximum flow (L/min)": 100,
+          "Maximum operating pressure (MPa)": 35,
+          "Maximum T-line back pressure (MPa)": 21,
+          "Maximum changeover frequency (min−1)": "300 (R type solenoid only); 120",
+          "Approx. mass (kg)": 1.85
+        }
+      },
+      {
+        "model_code": "DSG−01−2D2−＊−70",
+        "slug": "dsg-01-standard-2d2",
+        "specs": {
+          "Valve type": "Standard",
+          "Maximum flow (L/min)": 100,
+          "Maximum operating pressure (MPa)": 35,
+          "Maximum T-line back pressure (MPa)": 21,
+          "Maximum changeover frequency (min−1)": "300 (R type solenoid only); 120",
+          "Approx. mass (kg)": 1.85
+        }
+      },
+      {
+        "model_code": "DSG−01−2B＊−＊−70",
+        "slug": "dsg-01-standard-2b",
+        "specs": {
+          "Valve type": "Standard",
+          "Maximum flow (L/min)": 100,
+          "Maximum operating pressure (MPa)": 35,
+          "Maximum T-line back pressure (MPa)": 21,
+          "Maximum changeover frequency (min−1)": "300 (R type solenoid only); 120",
+          "Approx. mass (kg)": 1.4
+        }
+      },
+      {
+        "model_code": "S−DSG−01−3C＊−＊−70",
+        "slug": "dsg-01-shockless-3c",
+        "specs": {
+          "Valve type": "Shockless",
+          "Maximum flow (L/min)": 63,
+          "Maximum operating pressure (MPa)": 25,
+          "Maximum T-line back pressure (MPa)": 21,
+          "Maximum changeover frequency (min−1)": "120",
+          "Approx. mass (kg)": 1.85
+        }
+      },
+      {
+        "model_code": "S−DSG−01−2B2−＊−70",
+        "slug": "dsg-01-shockless-2b2",
+        "specs": {
+          "Valve type": "Shockless",
+          "Maximum flow (L/min)": 63,
+          "Maximum operating pressure (MPa)": 25,
+          "Maximum T-line back pressure (MPa)": 21,
+          "Maximum changeover frequency (min−1)": "120",
+          "Approx. mass (kg)": 1.4
+        }
+      },
+      {
+        "model_code": "L−DSG−01−3C＊−＊−70",
+        "slug": "dsg-01-low-wattage-3c",
+        "specs": {
+          "Valve type": "Low wattage (14 W)",
+          "Maximum flow (L/min)": 40,
+          "Maximum operating pressure (MPa)": 16,
+          "Maximum T-line back pressure (MPa)": 16,
+          "Maximum changeover frequency (min−1)": "300 (R type solenoid only); 120",
+          "Approx. mass (kg)": 1.85
+        }
+      },
+      {
+        "model_code": "L−DSG−01−2D2−＊−70",
+        "slug": "dsg-01-low-wattage-2d2",
+        "specs": {
+          "Valve type": "Low wattage (14 W)",
+          "Maximum flow (L/min)": 40,
+          "Maximum operating pressure (MPa)": 16,
+          "Maximum T-line back pressure (MPa)": 16,
+          "Maximum changeover frequency (min−1)": "300 (R type solenoid only); 120",
+          "Approx. mass (kg)": 1.85
+        }
+      },
+      {
+        "model_code": "L−DSG−01−2N＊−＊−70",
+        "slug": "dsg-01-low-wattage-2n",
+        "specs": {
+          "Valve type": "Low wattage (14 W)",
+          "Maximum flow (L/min)": 40,
+          "Maximum operating pressure (MPa)": 16,
+          "Maximum T-line back pressure (MPa)": 16,
+          "Maximum changeover frequency (min−1)": "300 (R type solenoid only); 120",
+          "Approx. mass (kg)": 1.85
+        }
+      },
+      {
+        "model_code": "L−DSG−01−2B＊−＊−70",
+        "slug": "dsg-01-low-wattage-2b",
+        "specs": {
+          "Valve type": "Low wattage (14 W)",
+          "Maximum flow (L/min)": 40,
+          "Maximum operating pressure (MPa)": 16,
+          "Maximum T-line back pressure (MPa)": 16,
+          "Maximum changeover frequency (min−1)": "300 (R type solenoid only); 120",
+          "Approx. mass (kg)": 1.4
         }
       }
     ]

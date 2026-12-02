@@ -16,26 +16,13 @@
         .contact-section::after { position: absolute; z-index: -1; top: 37%; left: 48%; width: 230px; height: 230px; content: ""; background: #d9dde1; border-radius: 50%; transform: translate(-50%, -50%); }
         .contact-card { position: relative; z-index: 1; width: min(1034px, 100%); min-height: 484px; margin: auto; display: grid; grid-template-columns: .92fr 1.08fr; background: #fff; box-shadow: 0 24px 60px rgba(24,43,74,.13), 0 3px 9px rgba(24,43,74,.07); }
         .contact-details { padding: 66px 63px 48px; }
-        .contact-details h2 { margin: 0 0 21px; color: #090d14; font-size: 36px; line-height: 1.15; }
+        .contact-details h2 { margin: 0 0 21px; color: #090d14; font-weight: 300; font-size: 36px; line-height: 1.15; }
         .title-rule { width: 104px; height: 2px; margin-bottom: 22px; background: #3656bd; }
         .detail-group { margin-top: 17px; font-size: 16px; line-height: 1.5; }
         .detail-group strong { display: block; margin-bottom: 4px; color: #111; font-size: 15px; }
         .detail-group address { font-style: normal; }
         .detail-group a { text-decoration: underline; text-underline-offset: 2px; }
         .map-frame { min-height: 484px; border: 0; width: 100%; }
-        .site-footer { background: #fff; }
-        .footer-inner { width: min(1280px, calc(100% - 48px)); margin: auto; display: grid; grid-template-columns: 1.7fr .75fr .75fr .75fr; gap: 48px; padding: 36px 0 46px; }
-        .footer-logo { width: min(320px, 100%); height: 40px; object-fit: contain; object-position: left center; }
-        .footer-address { margin: 13px 0 0; color: #717a79; font-size: 14px; line-height: 1.65; }
-        .footer-heading { margin: 2px 0 14px; font-size: 13px; font-weight: 700; }
-        .footer-list { display: grid; gap: 13px; margin: 0; padding: 0; list-style: none; color: #737b79; font-size: 13px; }
-        .footer-list a { text-decoration: none; }
-        .footer-list a:hover { color: #24469a; }
-        .footer-bottom { background: #172d65; color: #fff; }
-        .footer-bottom-inner { width: min(1280px, calc(100% - 48px)); min-height: 52px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 12px; }
-        .footer-bottom p { margin: 0; }
-        .footer-meta { display: flex; gap: 27px; }
-        .footer-meta a { text-decoration: none; }
         @media (max-width: 760px) {
             .page-banner { min-height: 190px; }
             .page-banner h1 { font-size: clamp(24px, 6vw, 36px); }
@@ -44,9 +31,6 @@
             .contact-card { grid-template-columns: 1fr; }
             .contact-details { padding: 38px 30px; }
             .map-frame { min-height: 330px; }
-            .footer-inner { width: calc(100% - 40px); grid-template-columns: repeat(2, minmax(0,1fr)); gap: 28px 20px; padding: 34px 0; }
-            .footer-brand { grid-column: 1 / -1; }
-            .footer-bottom-inner { width: calc(100% - 40px); padding: 15px 0; align-items: flex-start; flex-direction: column; }
         }
         @include('partials.navbar-styles')
         .page-banner { margin-top: 78px; }

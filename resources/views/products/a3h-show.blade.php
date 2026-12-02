@@ -101,8 +101,57 @@
                 </div>
             </div>
         </section>
-    </main>
-    <footer class="site-footer"><div class="footer-bottom"><div class="footer-bottom-inner"><p>© 2026 Sinar Mutiara Cakrabuana</p><a href="{{ route('products.index') }}">Product catalogue</a></div></div></footer>
-    @include('partials.scripts')
+@include('products.partials.applications')
+</main>
+<footer class="site-footer">
+                <div class="footer-inner">
+                    <div class="footer-brand">
+                        <div class="footer-logos">
+                            <img class="footer-logo-smc" src="{{ asset('images/smc-logo.png') }}" alt="SMC — PT Sinar Mutiara Cakrabuana">
+                            </div>
+                        <!-- <p class="footer-text">PT Sinar Mutiara Cakrabuana Automation & Industrial Equipment</p> -->
+                        <p class="footer-text">Wisma 47, Jl Cideng Barat No.46D - 47<br>Kel. Cideng, Kec. Gambir<br>Jakarta Pusat 10150 - Indonesia</p>
+                    </div>
+                    <div class="footer-product">
+                        <p class="footer-heading">Product</p>
+                        <ul class="footer-list">
+                            <li><a href="#products">Flow Control</a></li>
+                            <li><a href="#products">Linear Servo Valves</a></li>
+                            <li><a href="#products">Modules</a></li>
+                            <li><a href="#products">Pressure</a></li>
+                            <li><a href="#products">Control Valves</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-company">
+                        <p class="footer-heading">Company</p>
+                        <ul class="footer-list">
+                            <li><a href="#">About Riyadi Group</a></li>
+                            <li><a href="#">About Yuken</a></li>
+                            <li><a href="#">Product Catalog</a></li>
+                            <li><a href="#contact">Contact us</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-contact">
+                        <p class="footer-heading">Get in touch</p>
+                        <div class="footer-contact-item">
+                            <span class="footer-contact-label">Email</span>
+                            <span class="footer-contact-value">suminoue@riyadi.co.id</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <span class="footer-contact-label">Hours</span>
+                            <span class="footer-contact-value">Monday-Friday 08.00 AM - 05.00 PM</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <div class="footer-bottom-inner">
+                        <p class="footer-copy">© 2026 Sinar Mutiara Cakrabuana. Yuken Distributor in Indonesia.</p>
+                        <div class="footer-meta">
+                            <a href="{{ url('/privacy') }}">Privacy policy</a>
+                            <a href="{{ url('/privacy') }}">Terms &amp; conditions</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>    @include('partials.scripts')
 </body>
 </html>

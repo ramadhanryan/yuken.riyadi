@@ -1,7 +1,7 @@
 @php($homePrefix = request()->is('contact') || request()->is('privacy') ? url('/') : '')
-@php($homePage = request()->is('/') || request()->is('home'))
+@php($homePage = request()->path() === '/' || request()->is('home'))
 @php($productPage = request()->is('product*'))
-<nav class="navbar{{ request()->is('contact') || request()->is('privacy') || request()->is('applications*') || $productPage ? ' visible always-visible' : '' }}" id="navbar" aria-label="Main navigation">
+<nav class="navbar{{ request()->is('contact') || request()->is('privacy') || request()->is('applications*') || $productPage ? ' visible always-visible' : '' }}{{ $homePage ? ' visible always-visible home-navbar' : '' }}" id="navbar" aria-label="Main navigation">
     <div class="nav-inner">
         <div class="brand">
             <div class="brand-logos" aria-label="Company logos">

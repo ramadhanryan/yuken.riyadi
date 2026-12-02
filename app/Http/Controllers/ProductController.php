@@ -38,6 +38,18 @@ class ProductController extends Controller
             ])->where('slug', $slug)->firstOrFail()
         );
 
-        return view($slug === 'asr-series' ? 'products.asr-show' : ($slug === 'a3h-series' ? 'products.a3h-show' : ($slug === 'cjt35-series' ? 'products.cjt35-show' : ($slug === 'pv2r-series' ? 'products.pv2r-show' : 'products.show'))), compact('product'));
+        $view = match ($slug) {
+            'dsg-01' => 'products.dsg01-show',
+            'fg-series' => 'products.fg-show',
+            'mr-10' => 'products.mr10-show',
+            'bst-bsg-series' => 'products.bst-bsg-show',
+            'asr-series' => 'products.asr-show',
+            'a3h-series' => 'products.a3h-show',
+            'cjt35-series' => 'products.cjt35-show',
+            'pv2r-series' => 'products.pv2r-show',
+            default => 'products.show',
+        };
+
+        return view($view, compact('product'));
     }
 }

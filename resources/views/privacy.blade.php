@@ -6,11 +6,12 @@
     <meta name="theme-color" content="#172477">
     <title>Privacy Policy | PT Sinar Mutiara Cakrabuana</title>
     @include('partials.styles-contact')
+    @include('partials.footer-styles')
     <style>
         :root { --privacy-navy: #172477; --privacy-orange: #f39200; --privacy-ink: #263653; --privacy-muted: #52627a; --privacy-border: #e1e5ea; --privacy-bg: #f4f7fa; }
         * { box-sizing: border-box; }
         html { scroll-behavior: smooth; scroll-padding-top: 104px; }
-        body { margin: 0; color: var(--privacy-ink); background: var(--privacy-bg); font-family: Inter, Arial, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+        body { margin: 0; color: var(--privacy-ink); background: var(--privacy-bg); font-family: Inter, "Segoe UI", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
         .privacy-hero { min-height: 408px; display: grid; place-items: center; padding: 105px 24px 58px; text-align: center; color: #fff; background: linear-gradient(115deg, #172477 0%, #1c1b78 100%); }
         .privacy-hero-inner { width: min(760px, 100%); }
         .privacy-shield { width: 70px; height: 70px; display: grid; place-items: center; margin: 0 auto 25px; border-radius: 50%; background: rgba(105, 132, 231, .32); }
@@ -150,14 +151,16 @@
 
     <footer class="site-footer">
         <div class="footer-inner">
-            <div class="footer-brand"><img class="footer-logo" src="{{ asset('images/smc-logo.png') }}" alt="PT Sinar Mutiara Cakrabuana"><p class="footer-address">Wisma 47, Jl Cideng Barat No.46D - 47<br>Kel. Cideng, Kec. Gambir<br>Jakarta Pusat 10150 - Indonesia<br><br>+62 21 - 630 8525<br>suminoue@riyadi.co.id</p></div>
-            <div><h2 class="footer-heading">Product</h2><ul class="footer-list"><li><a href="{{ url('/#products') }}">Flow Control</a></li><li><a href="{{ url('/#products') }}">Linear Servo Valves</a></li><li><a href="{{ url('/#products') }}">Modules</a></li><li><a href="{{ url('/#products') }}">Pressure Control Valves</a></li></ul></div>
-            <div><h2 class="footer-heading">Company</h2><ul class="footer-list"><li><a href="https://group.riyadi.co.id/about">About Riyadi Group</a></li><li><a href="https://www.yuken.co.jp/en/corp/info">About Yuken</a></li><li><a href="https://www.yuken.co.jp/en/">Product Catalog</a></li><li><a href="{{ url('/contact') }}">Contact us</a></li></ul></div>
-            <div><h2 class="footer-heading">Get in touch</h2><ul class="footer-list"><li><a href="mailto:suminoue@riyadi.co.id">suminoue@riyadi.co.id</a></li><li>Monday–Friday</li><li>08.00 AM - 05.00 PM</li></ul></div>
+            <div class="footer-brand">
+                <div class="footer-logos"><img class="footer-logo-smc" src="{{ asset('images/smc-logo.png') }}" alt="SMC &mdash; PT Sinar Mutiara Cakrabuana"></div>
+                <p class="footer-text">Wisma 47, Jl Cideng Barat No.46D - 47<br>Kel. Cideng, Kec. Gambir<br>Jakarta Pusat 10150 - Indonesia</p>
+            </div>
+            <div class="footer-product"><h2 class="footer-heading">Product</h2><ul class="footer-list"><li><a href="{{ url('/#products') }}">Flow Control</a></li><li><a href="{{ url('/#products') }}">Linear Servo Valves</a></li><li><a href="{{ url('/#products') }}">Modules</a></li><li><a href="{{ url('/#products') }}">Pressure Control Valves</a></li></ul></div>
+            <div class="footer-company"><h2 class="footer-heading">Company</h2><ul class="footer-list"><li><a href="https://group.riyadi.co.id/about">About Riyadi Group</a></li><li><a href="https://www.yuken.co.jp/en/corp/info">About Yuken</a></li><li><a href="https://www.yuken.co.jp/en/">Product Catalog</a></li><li><a href="{{ url('/contact') }}">Contact us</a></li></ul></div>
+            <div class="footer-contact"><h2 class="footer-heading">Get in touch</h2><div class="footer-contact-item"><span class="footer-contact-label">Email</span><span class="footer-contact-value">suminoue@riyadi.co.id</span></div><div class="footer-contact-item"><span class="footer-contact-label">Hours</span><span class="footer-contact-value">Monday-Friday 08.00 AM - 05.00 PM</span></div></div>
         </div>
-        <div class="footer-bottom"><div class="footer-bottom-inner"><p>© 2026 Sinar Mutiara Cakrabuana. Yuken Distributor in Indonesia.</p><div class="footer-meta"><a href="{{ url('/privacy') }}">Privacy policy</a><a href="{{ url('/privacy') }}">Terms &amp; conditions</a></div></div></div>
-    </footer>
-    @include('partials.scripts')
+        <div class="footer-bottom"><div class="footer-bottom-inner"><p class="footer-copy">&copy; 2026 Sinar Mutiara Cakrabuana. Yuken Distributor in Indonesia.</p><div class="footer-meta"><a href="{{ url('/privacy') }}">Privacy policy</a><a href="{{ url('/privacy') }}">Terms &amp; conditions</a></div></div></div>
+    </footer>    @include('partials.scripts')
     <script>
         (() => {
             const links = [...document.querySelectorAll('.privacy-toc a')];

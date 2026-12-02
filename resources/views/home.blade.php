@@ -6,15 +6,18 @@
     <meta name="theme-color" content="#102b5c">
     <title>PT Sinar Mutiara Cakrabuana | Yuken Indonesia</title>
     @include('partials.styles')
+    @include('partials.footer-styles')
 </head>
 <body>
     @include('partials.navbar')
 
     <main>
         <section class="hero" id="home" aria-labelledby="hero-title">
+            <img class="hero-image" src="{{ asset('images/banner-yuken-new.webp') }}" alt="Japanese precision, we are Yuken" width="1280" height="500" fetchpriority="high">
+            <h1 class="visually-hidden" id="hero-title">Japanese precision. We are Yuken.</h1>
             <div class="hero-inner">
                 <div class="eyebrow">Official Yuken distributor in Indonesia</div>
-                <h1 id="hero-title">JAPANESE PRECISION <span>WE ARE YUKEN</span></h1>
+                <h1 id="hero-copy-title">JAPANESE PRECISION <span>WE ARE YUKEN</span></h1>
                 <p class="intro">PT Sinar Mutiara Cakrabuana supplies Yuken hydraulic pumps, valves, and equipment across Indonesia. Since 2018, we have supported industry with Japanese precision and the experience of Riyadi Group.</p>
                 <div class="hero-actions">
                     <a class="button" href="#products">Explore our products <span aria-hidden="true">→</span></a>
@@ -41,10 +44,11 @@
                             ['name' => 'Pressure Control Valves', 'image' => 'yuk-pressure-control-valve.jpg', 'type' => 'Hydraulic equipment'],
                             ['name' => 'Pumps', 'image' => 'yuk-pumps.jpg', 'type' => 'Hydraulic equipment'],
                             ['name' => 'Solenoid Valves', 'image' => 'yuk-solenoid-valves.jpg', 'type' => 'Hydraulic equipment'],
+                            ['name' => 'DSG-01 Solenoid Valve', 'image' => 'product/yuk-dsg-01.webp', 'type' => 'Solenoid valves', 'url' => route('products.show', 'dsg-01')],
                         ];
                     @endphp
                     @foreach ($products as $product)
-                        <a class="product-card" id="product-{{ \Illuminate\Support\Str::slug($product['name']) }}" href="https://www.yuken.co.jp/en/" target="_blank" rel="noopener noreferrer" aria-label="View {{ $product['name'] }} on Yuken's official website">
+                        <a class="product-card" id="product-{{ \Illuminate\Support\Str::slug($product['name']) }}" href="{{ $product['url'] ?? 'https://www.yuken.co.jp/en/' }}" target="{{ isset($product['url']) ? '_self' : '_blank' }}" rel="noopener noreferrer" aria-label="View {{ $product['name'] }}">
                             <div class="product-image-wrap">
                                 <img class="product-image" src="{{ asset('images/' . $product['image']) }}" alt="Yuken {{ $product['name'] }}" loading="lazy">
                             </div>
@@ -99,19 +103,19 @@
         <section class="inquiry-section" id="contact" aria-labelledby="inquiry-title">
             <div class="inquiry-inner">
                 <div class="inquiry-heading">
-                    <p class="inquiry-kicker">Let's find your fit</p>
-                    <h2 class="inquiry-title" id="inquiry-title">A better space starts with a conversation.</h2>
-                    <p class="inquiry-description">One product or a whole workspace? Tell us what you have in mind. We'll help you explore your options.</p>
-                    <p class="inquiry-subtext">✉ marketing.event@riyadi.co.id</p>
+                    <p class="inquiry-kicker">Hydraulic solutions for your application</p>
+                    <h2 class="inquiry-title" id="inquiry-title">Let’s find the right Yuken product for your system.</h2>
+                    <p class="inquiry-description">Looking for pumps, valves, cylinders, or other hydraulic components? Tell us about your equipment and application. Our team can help you identify a suitable solution.</p>
+                    <p class="inquiry-subtext">✉ suminoue@riyadi.co.id</p>
                     <p class="inquiry-subtext">Our team replies within 2 business days.</p>
                 </div>
                 <form class="inquiry-form">
                     <div class="form-field">
-                        <label class="form-label">Your name <span style="color:#b00020;">*</span></label>
+                        <label class="form-label">Your name <span class="required-mark">*</span></label>
                         <input class="form-input" type="text" name="name" placeholder="" required>
                     </div>
                     <div class="form-field">
-                        <label class="form-label">Email address <span style="color:#b00020;">*</span></label>
+                        <label class="form-label">Email address <span class="required-mark">*</span></label>
                         <input class="form-input" type="email" name="email" placeholder="" required>
                     </div>
                     <!-- <div class="form-field full">
@@ -119,11 +123,11 @@
                         <input class="form-input" type="text" name="products" placeholder="e.g. Linea desk, Ease task chair">
                     </div> -->
                     <div class="form-field full">
-                        <label class="form-label">Message <span style="color:#b00020;">*</span></label>
+                        <label class="form-label">Message <span class="required-mark">*</span></label>
                         <textarea class="form-textarea" name="message" placeholder="" required></textarea>
                     </div>
-                    <p class="form-note">We'll only use your details to respond to your inquiry. Read our privacy policy.</p>
-                    <button class="form-submit" type="submit">Send inquiry <span aria-hidden="true">→</span></button>
+                    <p class="form-note">We’ll use your details to respond to your inquiry. Read our <a href="{{ url('/privacy') }}">privacy policy</a>.</p>
+                    <button class="form-submit" type="submit">Ask about a product <span aria-hidden="true">→</span></button>
                 </form>
             </div>
         </section>

@@ -25,7 +25,9 @@
     });
 
     const updateNavbar = () => {
-        if (!navbar.classList.contains('always-visible')) {
+        if (navbar.classList.contains('home-navbar')) {
+            navbar.classList.toggle('scrolled', window.scrollY > 48);
+        } else if (!navbar.classList.contains('always-visible')) {
             navbar.classList.toggle('visible', window.scrollY > 48);
         }
     };
