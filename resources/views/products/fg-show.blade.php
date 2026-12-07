@@ -49,7 +49,7 @@
                     <li>FG / FCG solenoid valve series</li>
                 </ul>
             </div>
-            <div class="fg-visual"><img src="{{ asset($product->image) }}" alt="Yuken FG Series flow control valves"></div>
+                <div class="fg-visual"><img src="{{ $product->image_url }}" alt="Yuken FG Series flow control valves"></div>
         </div>
     </header>
     <main class="product-content">

@@ -69,7 +69,7 @@
                     <li>AC servo motor drive</li>
                 </ul>
             </div>
-            <div class="asr-visual"><img src="{{ asset($product->image) }}" alt="Yuken ASR Series pump with AC servo motor"></div>
+            <div class="asr-visual"><img src="{{ $product->image_url }}" alt="Yuken ASR Series pump with AC servo motor"></div>
         </div>
     </header>
     <main class="product-content">

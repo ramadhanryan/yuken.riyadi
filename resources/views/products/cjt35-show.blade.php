@@ -64,7 +64,7 @@
                     <li>8–300 mm/s operating speed</li>
                 </ul>
             </div>
-            <div class="cjt-visual"><img src="{{ asset($product->image) }}" alt="Yuken CJT 3.5 MPa series hydraulic cylinder"></div>
+                <div class="cjt-visual"><img src="{{ $product->image_url }}" alt="Yuken CJT 3.5 MPa series hydraulic cylinder"></div>
         </div>
     </header>
     <main class="product-content">

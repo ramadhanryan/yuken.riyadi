@@ -21,7 +21,7 @@
             <div class="product-banner-copy">
                 <p class="product-banner-kicker">Application area</p>
                 <h1 class="product-banner-title">{{ $application->name }}</h1>
-                <p class="product-banner-copy-text">{{ $application->short_description ?: 'Product families currently associated with this industry.' }} {{ $products->count() }} related {{ \Illuminate\Support\Str::plural('family', $products->count()) }}.</p>
+                <p class="product-banner-copy-text">{{ $application->description ?: 'Product families currently associated with this industry.' }} {{ $products->count() }} related {{ \Illuminate\Support\Str::plural('family', $products->count()) }}.</p>
             </div>
         </section>
         <section class="categories-section">
@@ -35,7 +35,7 @@
                             @foreach ($categoryProducts as $product)
                                 <article class="family-card">
                                     <a class="family-image-wrap" href="{{ route('products.show', $product->slug) }}" aria-label="View {{ $product->name }}">
-                                        <img src="{{ asset($product->image) }}" alt="{{ $product->name }}" loading="lazy">
+                                        <img src="{{ $product->image_url }}" alt="{{ $product->name }}" loading="lazy">
                                     </a>
                                     <div class="family-card-body">
                                         <span class="application-relevance{{ $product->pivot->relevance === 'primary' ? '' : ' secondary' }}">{{ $product->pivot->relevance === 'primary' ? 'Recommended' : 'Secondary fit' }}</span>

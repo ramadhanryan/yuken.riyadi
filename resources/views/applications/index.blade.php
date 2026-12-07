@@ -22,12 +22,12 @@
                     @foreach ($applications as $application)
                         <article class="application-card">
                             <a class="application-image-wrap" href="{{ route('applications.show', $application->slug) }}">
-                                <img src="{{ asset($application->image) }}" alt="{{ $application->name }}">
+                                <img src="{{ $application->image_url }}" alt="{{ $application->name }}">
                             </a>
                             <div class="application-card-body">
                                 <p class="product-section-kicker">{{ $application->products_count }} related {{ \Illuminate\Support\Str::plural('family', $application->products_count) }}</p>
                                 <h3><a href="{{ route('applications.show', $application->slug) }}">{{ $application->name }}</a></h3>
-                                <p class="catalog-description">{{ $application->short_description ?: 'View product families associated with this application.' }}</p>
+                                <p class="catalog-description">{{ \Illuminate\Support\Str::limit($application->description ?? '', 160) ?: 'View product families associated with this application.' }}</p>
                                 <a class="text-link" href="{{ route('applications.show', $application->slug) }}">Explore application →</a>
                             </div>
                         </article>

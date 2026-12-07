@@ -35,7 +35,7 @@
                     @forelse ($products as $product)
                         <article class="family-card">
                             <a class="family-image-wrap" href="{{ route('products.show', $product->slug) }}" aria-label="View {{ $product->name }}">
-                                <img src="{{ asset($product->image) }}" alt="{{ $product->category->name }}" loading="lazy">
+                                <img src="{{ $product->image_url }}" alt="{{ $product->category->name }}" loading="lazy">
                             </a>
                             <div class="family-card-body">
                                 <p class="category-type">{{ $product->category->name }}</p>

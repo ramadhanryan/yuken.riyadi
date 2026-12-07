@@ -65,7 +65,7 @@
                     </ul>
                 </div>
                 <div class="dsg-visual">
-                    <img src="{{ asset($product->image) }}" alt="Yuken DSG-01 solenoid valve" fetchpriority="high">
+                    <img src="{{ $product->image_url }}" alt="Yuken DSG-01 solenoid valve" fetchpriority="high">
                 </div>
             </div>
         </header>

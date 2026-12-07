@@ -50,7 +50,7 @@
                         <li>Module category</li>
                     </ul>
                 </div>
-                <div class="mr10-visual"><img src="{{ asset($product->image) }}" alt="Yuken MR-10 hydraulic module"></div>
+                <div class="mr10-visual"><img src="{{ $product->image_url }}" alt="Yuken MR-10 hydraulic module"></div>
             </div>
         </header>
         <section class="mr10-main">

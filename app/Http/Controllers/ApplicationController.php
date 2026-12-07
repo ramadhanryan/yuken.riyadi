@@ -9,7 +9,8 @@ class ApplicationController extends Controller
 {
     public function index()
     {
-        $applications = Cache::remember('applications:index:v2', now()->addMinutes(10), fn () =>
+        $contentVersion = Cache::store('file')->get('cms.website_content_version', 1);
+        $applications = Cache::remember('applications:index:v'.$contentVersion, now()->addMinutes(10), fn () =>
             Application::active()->withCount(['products' => fn ($query) => $query->where('products.is_active', true)])
                 ->orderBy('sort_order')->get()
         );
@@ -19,7 +20,8 @@ class ApplicationController extends Controller
 
     public function show(string $slug)
     {
-        [$application, $products] = Cache::remember('applications:show:v2:'.$slug, now()->addMinutes(5), function () use ($slug) {
+        $contentVersion = Cache::store('file')->get('cms.website_content_version', 1);
+        [$application, $products] = Cache::remember('applications:show:v'.$contentVersion.':'.$slug, now()->addMinutes(5), function () use ($slug) {
             $application = Application::active()->where('slug', $slug)->firstOrFail();
             $products = $application->products()
                 ->where('products.is_active', true)

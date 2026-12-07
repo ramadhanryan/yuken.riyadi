@@ -11,13 +11,14 @@ class ProductController extends Controller
 {
     public function index(Request $request)
     {
-        $categories = Cache::remember('catalog:categories:v1', now()->addMinutes(10), fn () =>
+        $contentVersion = Cache::store('file')->get('cms.website_content_version', 1);
+        $categories = Cache::remember('catalog:categories:v'.$contentVersion, now()->addMinutes(10), fn () =>
             ProductCategory::active()->withCount(['products' => fn ($query) => $query->where('is_active', true)])
                 ->orderBy('sort_order')->get()
         );
         $selectedCategory = $request->query('category');
 
-        $cacheKey = 'catalog:products:v1:'.($selectedCategory ? 'category:'.sha1($selectedCategory) : 'all');
+        $cacheKey = 'catalog:products:v'.$contentVersion.':'.($selectedCategory ? 'category:'.sha1($selectedCategory) : 'all');
         $products = Cache::remember($cacheKey, now()->addMinutes(5), fn () =>
             Product::active()
                 ->with(['category', 'variants' => fn ($query) => $query->where('is_active', true)])
@@ -30,7 +31,8 @@ class ProductController extends Controller
 
     public function show(string $slug)
     {
-        $product = Cache::remember('catalog:product:v2:'.$slug, now()->addMinutes(5), fn () =>
+        $contentVersion = Cache::store('file')->get('cms.website_content_version', 1);
+        $product = Cache::remember('catalog:product:v'.$contentVersion.':'.$slug, now()->addMinutes(5), fn () =>
             Product::active()->with([
                 'category',
                 'applications' => fn ($query) => $query->active()->orderBy('product_application.sort_order'),

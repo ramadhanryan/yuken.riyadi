@@ -35,19 +35,46 @@ class SecurityHeaders
                 $response->setContent($content);
             }
 
-            $response->headers->set('Content-Security-Policy', implode('; ', [
+            $isFilamentPanel = str($request->path())->startsWith('yuken');
+
+            $scriptSources = ["'self'", "'nonce-{$nonce}'"];
+
+            // Livewire's Alpine expressions require dynamic evaluation.
+            $scriptSources[] = "'unsafe-eval'";
+
+            $connectSources = ["'self'"];
+            if (app()->environment('local')) {
+                $connectSources[] = 'ws://[::1]:5173';
+            }
+
+            $styleSources = ["'self'"];
+
+            // Non-Filament pages: nonce must be in style-src since
+            // the middleware adds nonce to inline <style> tags.
+            if (! $isFilamentPanel) {
+                $styleSources[] = "'nonce-{$nonce}'";
+            }
+
+            // Filament uses inline style attributes for layout and dynamic state.
+            if ($isFilamentPanel) {
+                $styleSources[] = "'unsafe-inline'";
+            }
+
+            $policy = [
                 "default-src 'self'",
                 "base-uri 'self'",
                 "object-src 'none'",
-                "script-src 'self' 'nonce-{$nonce}'",
-                "style-src 'self' 'nonce-{$nonce}' https://fonts.bunny.net",
+                "script-src ".implode(' ', $scriptSources),
+                "style-src ".implode(' ', $styleSources),
                 "img-src 'self' data: https://laravel.com",
                 "font-src 'self' data: https://fonts.bunny.net",
-                "connect-src 'self'",
+                'connect-src '.implode(' ', $connectSources),
                 "frame-src 'self' https://maps.google.com https://www.google.com",
                 "form-action 'self'",
                 "frame-ancestors 'self'",
-            ]));
+            ];
+
+            $response->headers->set('Content-Security-Policy', implode('; ', $policy));
         }
 
         $response->headers->set('X-Content-Type-Options', 'nosniff');

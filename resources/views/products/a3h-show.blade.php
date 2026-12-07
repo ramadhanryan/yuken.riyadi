@@ -57,7 +57,7 @@
                     <li>28 MPa rated pressure</li>
                 </ul>
             </div>
-            <div class="a3h-visual"><img src="{{ asset($product->image) }}" alt="Yuken A3H pump"></div>
+                <div class="a3h-visual"><img src="{{ $product->image_url }}" alt="Yuken A3H pump"></div>
         </div>
     </header>
     <main class="product-content">
