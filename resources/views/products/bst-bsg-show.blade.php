@@ -53,7 +53,7 @@
                         <li>BST threaded / BSG sub-plate mounting</li>
                     </ul>
                 </div>
-                <div class="bst-visual"><img src="{{ asset($product->image) }}" alt="Yuken BST and BSG pressure control valves"></div>
+                <div class="bst-visual"><img src="{{ $product->image_url }}" alt="Yuken BST and BSG pressure control valves"></div>
             </div>
         </header>
         <section class="bst-main">
