@@ -57,7 +57,7 @@
                     <li>PV2R1 to PV2R4 frame groups</li>
                 </ul>
             </div>
-            <div class="pv2r-visual"><img src="{{ asset($product->image) }}" alt="Yuken PV2R series single vane pump"></div>
+            <div class="pv2r-visual"><img src="{{ $product->image_url }}" alt="Yuken PV2R series single vane pump"></div>
         </div>
     </header>
     <main class="product-content">
