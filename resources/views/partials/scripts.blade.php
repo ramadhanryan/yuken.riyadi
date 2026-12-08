@@ -1,5 +1,6 @@
 @include('partials.consent-banner')
 @include('partials.page-transition')
+@include('partials.whatsapp-cta')
 
 <script>
     const navbar = document.getElementById('navbar');
@@ -115,4 +116,145 @@
     };
     if (prevBtn) prevBtn.addEventListener('click', () => moveApplications(-1));
     if (nextBtn) nextBtn.addEventListener('click', () => moveApplications(1));
+
+    const inquiryForm = document.getElementById('inquiryForm');
+    if (inquiryForm) {
+        const nameInput = document.getElementById('inquiry-name');
+        const emailInput = document.getElementById('inquiry-email');
+        const phoneInput = document.getElementById('inquiry-phone');
+        const messageInput = document.getElementById('inquiry-message');
+        const formStatus = document.getElementById('inquiryFormStatus');
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+        const setFieldError = (input, message) => {
+            const field = input.closest('.form-field');
+            const errorEl = document.getElementById(`${input.id}-error`);
+            if (!field || !errorEl) return;
+
+            if (message) {
+                field.classList.add('has-error');
+                input.setAttribute('aria-invalid', 'true');
+                errorEl.textContent = message;
+                errorEl.hidden = false;
+            } else {
+                field.classList.remove('has-error');
+                input.removeAttribute('aria-invalid');
+                errorEl.textContent = '';
+                errorEl.hidden = true;
+            }
+        };
+
+        const validateName = () => {
+            const value = nameInput.value.trim();
+            if (!value) {
+                setFieldError(nameInput, 'Please enter your name.');
+                return false;
+            }
+            setFieldError(nameInput, '');
+            return true;
+        };
+
+        const validateEmail = () => {
+            const value = emailInput.value.trim();
+            if (!value) {
+                setFieldError(emailInput, 'Please enter your email address.');
+                return false;
+            }
+            if (!emailPattern.test(value)) {
+                setFieldError(emailInput, 'Please enter a valid email address (e.g. name@company.com).');
+                return false;
+            }
+            setFieldError(emailInput, '');
+            return true;
+        };
+
+        const validatePhone = () => {
+            const value = phoneInput.value.trim();
+            if (!value) {
+                setFieldError(phoneInput, 'Please enter your phone number.');
+                return false;
+            }
+            if (!/^\d+$/.test(value)) {
+                setFieldError(phoneInput, 'Phone number must contain numbers only (0-9).');
+                return false;
+            }
+            if (value.length < 7 || value.length > 15) {
+                setFieldError(phoneInput, 'Phone number must be between 7 and 15 digits.');
+                return false;
+            }
+            setFieldError(phoneInput, '');
+            return true;
+        };
+
+        const validateMessage = () => {
+            const value = messageInput.value.trim();
+            if (!value) {
+                setFieldError(messageInput, 'Please enter your message.');
+                return false;
+            }
+            setFieldError(messageInput, '');
+            return true;
+        };
+
+        const hideStatus = () => {
+            if (!formStatus.hidden) {
+                formStatus.textContent = '';
+                formStatus.hidden = true;
+            }
+        };
+
+        phoneInput.addEventListener('input', () => {
+            hideStatus();
+            const raw = phoneInput.value;
+            const digitsOnly = raw.replace(/\D/g, '');
+            if (raw !== digitsOnly) {
+                phoneInput.value = digitsOnly;
+                setFieldError(phoneInput, 'Phone number must contain numbers only (0-9).');
+                return;
+            }
+            if (phoneInput.closest('.form-field')?.classList.contains('has-error')) {
+                validatePhone();
+            }
+        });
+
+        [
+            [nameInput, validateName],
+            [emailInput, validateEmail],
+            [phoneInput, validatePhone],
+            [messageInput, validateMessage],
+        ].forEach(([input, validator]) => {
+            input.addEventListener('blur', validator);
+            if (input !== phoneInput) {
+                input.addEventListener('input', () => {
+                    hideStatus();
+                    if (input.closest('.form-field')?.classList.contains('has-error')) {
+                        validator();
+                    }
+                });
+            }
+        });
+
+        inquiryForm.addEventListener('submit', event => {
+            event.preventDefault();
+            hideStatus();
+
+            const checks = [
+                [nameInput, validateName()],
+                [emailInput, validateEmail()],
+                [phoneInput, validatePhone()],
+                [messageInput, validateMessage()],
+            ];
+
+            const firstInvalid = checks.find(([, valid]) => !valid);
+            if (firstInvalid) {
+                firstInvalid[0].focus();
+                return;
+            }
+
+            inquiryForm.reset();
+            [nameInput, emailInput, phoneInput, messageInput].forEach(input => setFieldError(input, ''));
+            formStatus.textContent = 'Thank you! Your inquiry details are valid and ready to be sent. Our team replies within 2 business days.';
+            formStatus.hidden = false;
+        });
+    }
 </script>
