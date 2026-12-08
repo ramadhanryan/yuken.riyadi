@@ -13,7 +13,10 @@
 
     <main>
         <section class="hero" id="home" aria-labelledby="hero-title">
-            <img class="hero-image" src="{{ asset('images/banner-yuken-new.webp') }}" alt="Japanese precision, we are Yuken" width="1280" height="500" fetchpriority="high">
+            <picture class="hero-picture">
+                <source media="(max-width: 767px)" srcset="{{ asset('images/banner-mobile.webp') }}" width="852" height="1846">
+                <img class="hero-image" src="{{ asset('images/banner-yuken-new.webp') }}" alt="Japanese precision, we are Yuken" width="1280" height="500" fetchpriority="high">
+            </picture>
             <h1 class="visually-hidden" id="hero-title">Japanese precision. We are Yuken.</h1>
             <div class="hero-inner">
                 <div class="eyebrow">Official Yuken distributor in Indonesia</div>
@@ -109,23 +112,32 @@
                     <p class="inquiry-subtext">✉ suminoue@riyadi.co.id</p>
                     <p class="inquiry-subtext">Our team replies within 2 business days.</p>
                 </div>
-                <form class="inquiry-form">
-                    <div class="form-field">
-                        <label class="form-label">Your name <span class="required-mark">*</span></label>
-                        <input class="form-input" type="text" name="name" placeholder="" required>
+                <form class="inquiry-form" id="inquiryForm" novalidate>
+                    <div class="form-field full">
+                        <label class="form-label" for="inquiry-name">Your name <span class="required-mark">*</span></label>
+                        <input class="form-input" id="inquiry-name" type="text" name="name" autocomplete="name" placeholder="Your full name" required aria-describedby="inquiry-name-error">
+                        <p class="form-error" id="inquiry-name-error" role="alert" hidden></p>
                     </div>
                     <div class="form-field">
-                        <label class="form-label">Email address <span class="required-mark">*</span></label>
-                        <input class="form-input" type="email" name="email" placeholder="" required>
+                        <label class="form-label" for="inquiry-email">Email address <span class="required-mark">*</span></label>
+                        <input class="form-input" id="inquiry-email" type="email" name="email" autocomplete="email" placeholder="e.g. name@company.com" required aria-describedby="inquiry-email-error">
+                        <p class="form-error" id="inquiry-email-error" role="alert" hidden></p>
+                    </div>
+                    <div class="form-field">
+                        <label class="form-label" for="inquiry-phone">Phone number <span class="required-mark">*</span></label>
+                        <input class="form-input" id="inquiry-phone" type="tel" name="phone" inputmode="numeric" pattern="[0-9]{7,15}" minlength="7" maxlength="15" autocomplete="tel" placeholder="e.g. 081234567890" required aria-describedby="inquiry-phone-error">
+                        <p class="form-error" id="inquiry-phone-error" role="alert" hidden></p>
                     </div>
                     <!-- <div class="form-field full">
                         <label class="form-label">Products you're interested in</label>
                         <input class="form-input" type="text" name="products" placeholder="e.g. Linea desk, Ease task chair">
                     </div> -->
                     <div class="form-field full">
-                        <label class="form-label">Message <span class="required-mark">*</span></label>
-                        <textarea class="form-textarea" name="message" placeholder="" required></textarea>
+                        <label class="form-label" for="inquiry-message">Message <span class="required-mark">*</span></label>
+                        <textarea class="form-textarea" id="inquiry-message" name="message" placeholder="Tell us about your equipment, application, or part number" required aria-describedby="inquiry-message-error"></textarea>
+                        <p class="form-error" id="inquiry-message-error" role="alert" hidden></p>
                     </div>
+                    <p class="form-status is-success" id="inquiryFormStatus" role="status" aria-live="polite" hidden></p>
                     <p class="form-note">We’ll use your details to respond to your inquiry. Read our <a href="{{ url('/privacy') }}">privacy policy</a>.</p>
                     <button class="form-submit" type="submit">Ask about a product <span aria-hidden="true">→</span></button>
                 </form>
