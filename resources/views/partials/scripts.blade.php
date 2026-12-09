@@ -50,7 +50,10 @@
 
     navItems.forEach(item => {
         const trigger = item.querySelector('.nav-trigger');
-        trigger.addEventListener('click', () => {
+        trigger.addEventListener('click', event => {
+            if (window.matchMedia('(max-width: 700px)').matches && trigger.tagName === 'A') {
+                event.preventDefault();
+            }
             const shouldOpen = !item.classList.contains('open');
             navItems.forEach(closeNavItem);
             if (shouldOpen) {
@@ -73,7 +76,7 @@
     });
 
     navLinks.addEventListener('click', event => {
-        if (event.target.closest('a')) {
+        if (event.target.closest('a') && !event.target.closest('.nav-trigger')) {
             navItems.forEach(closeNavItem);
             navLinks.classList.remove('open');
             menuToggle.setAttribute('aria-expanded', 'false');

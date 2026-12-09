@@ -56,10 +56,11 @@
             .nav-links > a { padding: 13px 4px; }.nav-item { width: 100%; border-bottom: 1px solid #edf0f4; }
             .nav-trigger { width: 100%; justify-content: space-between; padding: 14px 4px; }
             .mega-menu { position: static; display: block; max-height: 0; overflow: hidden; padding: 0; border: 0; background: #f7f9fc; box-shadow: none; transition: max-height .32s,opacity .22s,transform .25s,visibility .32s; }
-            .nav-item.open .mega-menu { max-height: 48svh; }
-            .mega-content { display: block; padding: 17px 12px; }.mega-intro { display: none; }
-            .mega-products-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2px 8px; }
-            .mega-product-link { min-height: 44px; padding: 7px 4px; }.mega-product-name { font-size: 11px; }
+            .nav-item.open .mega-menu { max-height: 48svh; overflow-y: auto; }
+            .mega-content { display: block; padding: 14px 12px; }.mega-intro { display: none; }
+            .mega-products-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; }
+            .mega-product-link { min-height: 40px; padding: 6px 8px; border-radius: 4px; background: #fff; }
+            .mega-product-name { font-size: 11px; }
             .mega-about-grid { grid-template-columns: 1fr; gap: 8px; }.mega-about-card { min-height: 0; padding: 13px 14px; }
             .nav-links .contact-link { margin-top: 7px; text-align: center; }
         }
