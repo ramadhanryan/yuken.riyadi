@@ -16,7 +16,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+         if (app()->environment('production')) {
+        $this->app->usePublicPath('/home/admriyadico/public_html/yuken');
+        }
     }
 
     /**

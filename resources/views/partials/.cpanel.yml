@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - export PUBLICPATH=/home/admriyadico/public_html/yuken/
+    - /bin/rsync -av --exclude='storage' --exclude='index.php' ./public/ $PUBLICPATH
