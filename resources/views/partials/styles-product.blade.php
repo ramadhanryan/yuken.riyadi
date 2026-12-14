@@ -9,6 +9,10 @@
     .product-banner-kicker { margin: 0 0 14px; color: #b9d5ff; font-size: 11px; font-weight: 750; letter-spacing: .18em; text-transform: uppercase; }
     .product-banner-title { max-width: 720px; margin: 0; font-size: clamp(40px, 6vw, 68px); line-height: 1.02; letter-spacing: -.055em; }
     .product-banner-copy-text { max-width: 560px; margin: 20px 0 0; color: #dce8ff; font-size: 16px; line-height: 1.7; }
+    .breadcrumb { min-height: 42px; background: #2d49a1; color: #fff; }
+        .breadcrumb-inner { width: min(1248px, calc(100% - 48px)); min-height: 42px; margin: auto; display: flex; align-items: center; gap: 20px; font-size: 14px; font-weight: 650; }
+        .breadcrumb a { text-decoration: none; }
+        .breadcrumb .current { color: #b5c5fa; }
     .product-content { background: #f5f7fa; }
     .product-section-inner { width: min(1180px, calc(100% - 48px)); margin: auto; }
     .categories-section { padding: 96px 0 106px; background: #fafafa; scroll-margin-top: 78px; }

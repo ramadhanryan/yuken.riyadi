@@ -17,6 +17,7 @@
                 <p class="product-banner-copy-text">Browse product families and compare model specifications.</p>
             </div>
         </section>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><div class="breadcrumb-inner"><a href="{{ url('/') }}">Home</a><span aria-hidden="true">›</span><span class="current" aria-current="page">Contact Us</span></div></nav>
 
         <section class="categories-section" id="categories" aria-labelledby="categories-title">
             <div class="product-section-inner">
