@@ -14,13 +14,13 @@ class Product extends Model
     use HasPublicImageUrl;
 
     protected $fillable = [
-        'product_category_id', 'name', 'series_code', 'slug', 'short_description',
-        'description', 'image', 'catalog_pdf', 'needs_review', 'is_active',
+        'product_category_id', 'name', 'series_code', 'slug', 'hero_kicker', 'short_description',
+        'description', 'highlights', 'spec_notes', 'image', 'catalog_pdf', 'needs_review', 'is_active',
     ];
 
     protected function casts(): array
     {
-        return ['needs_review' => 'boolean', 'is_active' => 'boolean'];
+        return ['needs_review' => 'boolean', 'is_active' => 'boolean', 'highlights' => 'array'];
     }
 
     public function category(): BelongsTo

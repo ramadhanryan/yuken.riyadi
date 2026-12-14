@@ -9,6 +9,7 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Support\Str;
 
 class ProductVariantResource extends Resource
 {
@@ -22,7 +23,9 @@ class ProductVariantResource extends Resource
     {
         return $form->schema([
             Forms\Components\Select::make('product_id')->label('Produk')->relationship('product', 'name')->searchable()->preload()->required(),
-            Forms\Components\TextInput::make('model_code')->label('Kode Model')->required()->maxLength(160)->unique(ignoreRecord: true),
+            Forms\Components\TextInput::make('model_code')->label('Kode Model')->required()->maxLength(160)->unique(ignoreRecord: true)->reactive()->afterStateUpdated(function (Forms\Set $set, $state) {
+                $set('slug', Str::slug($state));
+            }),
             Forms\Components\TextInput::make('slug')->label('Slug URL')->required()->maxLength(200)->unique(ignoreRecord: true),
             Forms\Components\KeyValue::make('specs')->label('Spesifikasi')->keyLabel('Parameter')->valueLabel('Nilai')->columnSpanFull(),
             Forms\Components\Textarea::make('review_note')->label('Catatan Review')->rows(3)->columnSpanFull()

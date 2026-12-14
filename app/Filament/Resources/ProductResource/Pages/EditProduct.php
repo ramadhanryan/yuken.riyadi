@@ -16,4 +16,14 @@ class EditProduct extends EditRecord
             Actions\DeleteAction::make(),
         ];
     }
+
+    protected function mutateFormDataBeforeFill(array $data): array
+    {
+        $data['variant_specs'] = $this->record->variants
+            ->map(fn ($variant) => ProductResource::variantInputFromVariant($variant))
+            ->values()
+            ->all();
+
+        return $data;
+    }
 }

@@ -24,7 +24,7 @@ class ProductCategoryResource extends Resource
             Forms\Components\TextInput::make('name')->label('Nama Kategori')->required()->maxLength(150),
             Forms\Components\TextInput::make('slug')->label('Slug URL')->required()->maxLength(160)->unique(ignoreRecord: true),
             Forms\Components\Textarea::make('description')->label('Deskripsi')->rows(5)->columnSpanFull(),
-            Forms\Components\FileUpload::make('image')->label('Gambar Kategori')->image()->directory('categories')->disk('public'),
+            Forms\Components\FileUpload::make('image')->label('Gambar Kategori')->image()->directory('images/category')->disk('web_images'),
             Forms\Components\TextInput::make('sort_order')->label('Urutan')->numeric()->default(0)->required(),
             Forms\Components\Toggle::make('is_active')->label('Tampilkan di Website')->default(true),
         ])->columns(2);
@@ -34,7 +34,7 @@ class ProductCategoryResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\ImageColumn::make('image')->label('Gambar')->disk('public')->square()
+                Tables\Columns\ImageColumn::make('image')->label('Gambar')->square()
                     ->getStateUsing(fn ($record) => optional($record)->image_url)
                     ->defaultImageUrl(fn () => asset('images/smc-logo.png')),
                 Tables\Columns\TextColumn::make('name')->label('Kategori')->searchable()->sortable(),

@@ -168,7 +168,16 @@
                 <div class="footer-logos"><img class="footer-logo-smc" src="{{ asset('images/smc-logo.png') }}" alt="SMC &mdash; PT Sinar Mutiara Cakrabuana"></div>
                 <p class="footer-text">Wisma 47, Jl Cideng Barat No.46D - 47<br>Kel. Cideng, Kec. Gambir<br>Jakarta Pusat 10150 - Indonesia</p>
             </div>
-            <div class="footer-product"><p class="footer-heading">Product</p><ul class="footer-list"><li><a href="{{ url('/product?category=flow-controls') }}">Flow Controls</a></li><li><a href="{{ url('/product?category=linear-servo-valves') }}">Linear Servo Valves</a></li><li><a href="{{ url('/product?category=modules') }}">Modules</a></li><li><a href="{{ url('/product?category=pressure-control-valves') }}">Pressure Control Valves</a></li></ul></div>
+            <div class="footer-product">
+                <p class="footer-heading">Product</p>
+               <ul class="footer-list">
+                        <li><a href="#products">Flow Control</a></li>
+                        <li><a href="#products">Linear Servo Valves</a></li>
+                        <li><a href="#products">Modules</a></li>
+                        <li><a href="#products">Pressure</a></li>
+                        <li><a href="#products">Control Valves</a></li>
+                    </ul>
+            </div>
             <div class="footer-company"><p class="footer-heading">Company</p><ul class="footer-list"><li><a href="https://group.riyadi.co.id/about">About Riyadi Group</a></li><li><a href="https://www.yuken.co.jp/en/corp/info">About Yuken</a></li><li><a href="https://www.yuken.co.jp/en/">Product Catalog</a></li><li><a href="{{ url('/contact') }}">Contact us</a></li></ul></div>
             <div class="footer-contact"><p class="footer-heading">Get in touch</p><div class="footer-contact-item"><span class="footer-contact-label">Email</span><span class="footer-contact-value">suminoue@riyadi.co.id</span></div><div class="footer-contact-item"><span class="footer-contact-label">Hours</span><span class="footer-contact-value">Monday-Friday 08.00 AM - 05.00 PM</span></div></div>
         </div>

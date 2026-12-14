@@ -89,7 +89,7 @@
         .footer-heading { margin: 0 0 16px; color: #000; font-size: 13px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
         .footer-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
         .footer-list a { color: rgba(89,85,85,.88); text-decoration: none; font-size: 14px; transition: color .2s; }
-        .footer-list a:hover { color: var(--blue) }
+        .footer-list a:hover { color: #1769c2; }
         .footer-contact { display: flex; flex-direction: column; }
         .footer-contact-item { display: grid; gap: 4px; padding-bottom: 12px;}
         .footer-contact-label { color: rgba(89,85,85,.58); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
