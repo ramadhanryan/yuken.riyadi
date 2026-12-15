@@ -78,7 +78,9 @@
         .form-error[hidden] { display: none; }
         .form-status { grid-column: 1 / -1; margin: 0; padding: 12px 14px; border-radius: 4px; font-size: 13px; line-height: 1.5; }
         .form-status.is-success { border: 1px solid #b7dfc5; background: #edf8f1; color: #14532d; }
+        .form-status.is-error { border: 1px solid #f2b8c0; background: #fdf2f4; color: #9f1239; }
         .form-status[hidden] { display: none; }
+        .form-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
         .form-textarea { min-height: 150px; resize: vertical; }
         .form-submit { grid-column: 1 / -1; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 28px; border: 0; border-radius: 4px; background: linear-gradient(90deg, #1769c2 0%, #1f7be6 100%); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: transform .2s, box-shadow .2s, filter .2s; }
         .form-submit:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(23, 105, 194, .26); filter: brightness(1.02); }

@@ -202,8 +202,16 @@
         const hideStatus = () => {
             if (!formStatus.hidden) {
                 formStatus.textContent = '';
+                formStatus.classList.remove('is-success', 'is-error');
                 formStatus.hidden = true;
             }
+        };
+
+        const showStatus = (message, type = 'success') => {
+            formStatus.textContent = message;
+            formStatus.classList.remove('is-success', 'is-error');
+            formStatus.classList.add(type === 'error' ? 'is-error' : 'is-success');
+            formStatus.hidden = false;
         };
 
         phoneInput.addEventListener('input', () => {
@@ -237,7 +245,7 @@
             }
         });
 
-        inquiryForm.addEventListener('submit', event => {
+        inquiryForm.addEventListener('submit', async event => {
             event.preventDefault();
             hideStatus();
 
@@ -254,10 +262,60 @@
                 return;
             }
 
-            inquiryForm.reset();
-            [nameInput, emailInput, phoneInput, messageInput].forEach(input => setFieldError(input, ''));
-            formStatus.textContent = 'Thank you! Your inquiry details are valid and ready to be sent. Our team replies within 2 business days.';
-            formStatus.hidden = false;
+            const submitBtn = inquiryForm.querySelector('.form-submit');
+            const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Sending inquiry...';
+            }
+
+            try {
+                const response = await fetch(inquiryForm.action, {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest',
+                    },
+                    body: new FormData(inquiryForm),
+                });
+
+                const payload = await response.json().catch(() => ({}));
+
+                if (response.ok) {
+                    inquiryForm.reset();
+                    [nameInput, emailInput, phoneInput, messageInput].forEach(input => setFieldError(input, ''));
+                    showStatus(payload.message || 'Thank you! Your inquiry has been received. Our team replies within 2 business days.', 'success');
+                    return;
+                }
+
+                if (response.status === 422 && payload.errors) {
+                    const fieldMap = {
+                        name: nameInput,
+                        email: emailInput,
+                        phone: phoneInput,
+                        message: messageInput,
+                    };
+                    let firstServerInvalid = null;
+                    Object.entries(payload.errors).forEach(([key, messages]) => {
+                        const input = fieldMap[key];
+                        if (input && Array.isArray(messages) && messages[0]) {
+                            setFieldError(input, messages[0]);
+                            if (!firstServerInvalid) firstServerInvalid = input;
+                        }
+                    });
+                    if (firstServerInvalid) firstServerInvalid.focus();
+                    return;
+                }
+
+                showStatus(payload.message || 'Sorry, your inquiry could not be sent right now. Please try again.', 'error');
+            } catch (_) {
+                showStatus('Network error. Please check your connection and try again.', 'error');
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalBtnHtml;
+                }
+            }
         });
     }
 </script>

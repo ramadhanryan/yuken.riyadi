@@ -112,7 +112,13 @@
                     <p class="inquiry-subtext">✉ suminoue@riyadi.co.id</p>
                     <p class="inquiry-subtext">Our team replies within 2 business days.</p>
                 </div>
-                <form class="inquiry-form" id="inquiryForm" novalidate>
+                <form class="inquiry-form" id="inquiryForm" action="{{ route('inquiry.store') }}" method="POST" novalidate>
+                    @csrf
+                    <input type="hidden" name="_form_started_at" value="{{ time() }}">
+                    <div class="form-hp" aria-hidden="true">
+                        <label for="inquiry-website">Website</label>
+                        <input id="inquiry-website" type="text" name="website" tabindex="-1" autocomplete="off">
+                    </div>
                     <div class="form-field full">
                         <label class="form-label" for="inquiry-name">Your name <span class="required-mark">*</span></label>
                         <input class="form-input" id="inquiry-name" type="text" name="name" autocomplete="name" placeholder="Your full name" required aria-describedby="inquiry-name-error">
