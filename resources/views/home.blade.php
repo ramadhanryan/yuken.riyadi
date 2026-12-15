@@ -47,7 +47,7 @@
                             ['name' => 'Pressure Control Valves', 'image' => 'yuk-pressure-control-valve.jpg', 'type' => 'Hydraulic equipment'],
                             ['name' => 'Pumps', 'image' => 'yuk-pumps.jpg', 'type' => 'Hydraulic equipment'],
                             ['name' => 'Solenoid Valves', 'image' => 'yuk-solenoid-valves.jpg', 'type' => 'Hydraulic equipment'],
-                            ['name' => 'DSG-01 Solenoid Valve', 'image' => 'product/yuk-dsg-01.webp', 'type' => 'Solenoid valves', 'url' => route('products.show', 'dsg-01')],
+                            
                         ];
                     @endphp
                     @foreach ($products as $product)

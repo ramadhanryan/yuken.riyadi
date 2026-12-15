@@ -52,7 +52,7 @@
         .app-slide:hover img { transform: scale(1.06); }
         .app-slide:hover::after { background: linear-gradient(180deg, rgba(10, 22, 37, .08) 5%, rgba(8, 18, 31, .76) 100%); }
         .app-label { position: absolute; z-index: 1; right: 12px; bottom: 22px; left: 12px; color: #fff; text-align: center; text-wrap: balance; font-size: clamp(11px, 1vw, 14px); font-weight: 700; line-height: 1.45; text-shadow: 0 1px 8px rgba(0,0,0,.35); }
-        .slider-btn { position: absolute; z-index: 2; top: 50%; display: grid; width: 34px; height: 34px; padding: 0 0 3px; place-items: center; border: 1px solid #c5ccd5; border-radius: 50%; background: rgba(255,255,255,.95); color: #566475; font: inherit; font-size: 24px; line-height: 1; cursor: pointer; transform: translateY(-50%); transition: background .2s, color .2s, border-color .2s; }
+        .slider-btn { position: absolute; z-index: 2; top: 50%; display: grid; width: 34px; height: 34px; padding: 0 0 3px; border: 1px solid #c5ccd5; border-radius: 50%; background: rgba(255,255,255,.95); color: #566475; font: inherit; font-size: 24px; line-height: 1; cursor: pointer; transform: translateY(-50%); transition: background .2s, color .2s, border-color .2s; }
         .slider-btn:hover { border-color: #1769c2; background: #1769c2; color: #fff; }
         .slider-btn.prev { left: -17px; }
         .slider-btn.next { right: -17px; }
