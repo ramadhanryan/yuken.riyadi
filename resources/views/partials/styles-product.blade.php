@@ -13,6 +13,14 @@
         .breadcrumb-inner { width: min(1248px, calc(100% - 48px)); min-height: 42px; margin: auto; display: flex; align-items: center; gap: 20px; font-size: 14px; font-weight: 650; }
         .breadcrumb a { text-decoration: none; }
         .breadcrumb .current { color: #b5c5fa; }
+    .product-breadcrumb { position: relative; z-index: 1; border-bottom: 1px solid rgba(255,255,255,.12); background: #2d49a1; color: #fff; }
+    .product-breadcrumb-inner { display: flex; align-items: center; gap: 11px; width: min(1180px, calc(100% - 48px)); min-height: 48px; margin: auto; font-size: 13px; }
+    .product-breadcrumb a { color: #e5edff; text-decoration: none; transition: color .18s ease; }
+    .product-breadcrumb a:hover { color: #fff; }
+    .product-breadcrumb-separator { color: #9eafe0; }
+    .product-breadcrumb-current { min-width: 0; overflow: hidden; color: #fff; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+    .product-breadcrumb-home { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 7px; }
+    .product-breadcrumb-home svg { width: 16px; height: 16px; }
     .product-content { background: #f5f7fa; }
     .product-section-inner { width: min(1180px, calc(100% - 48px)); margin: auto; }
     .categories-section { padding: 96px 0 106px; background: #fafafa; scroll-margin-top: 78px; }
@@ -21,6 +29,31 @@
     .product-section-title { margin: 0; color: #142945; font-weight: 300; font-size: clamp(34px, 4vw, 48px); line-height: 1.08; letter-spacing: -.02em; }
     .product-section-title-compact { font-size: 28px; }
     .product-section-description { max-width: 425px; margin: 0 0 4px; color: #637287; font-size: 15px; line-height: 1.75; }
+    .catalog-search { margin: 0 0 25px; }
+    .catalog-search-label { display: block; margin-bottom: 9px; color: #1b2e47; font-size: 13px; font-weight: 700; }
+    .catalog-search-controls { position: relative; display: flex; align-items: center; min-height: 54px; border: 1px solid #d7e0ea; border-radius: 5px; background: #fff; box-shadow: 0 5px 16px rgba(30,47,73,.045); }
+    .catalog-search-icon { display: inline-flex; flex: 0 0 auto; margin-left: 16px; color: #718198; }
+    .catalog-search-icon svg { display: block; width: 19px; height: 19px; }
+    .catalog-search-controls input { width: 100%; min-width: 0; height: 52px; padding: 0 14px; border: 0; outline: 0; background: transparent; color: #1b2e47; font: inherit; font-size: 14px; }
+    .catalog-search-controls:focus-within { border-color: #3971c4; box-shadow: 0 0 0 3px rgba(57,113,196,.13); }
+    .catalog-search-controls input::placeholder { color: #9aa6b5; }
+    .catalog-search-clear { flex: 0 0 auto; padding: 8px 12px; color: #637287; font-size: 12px; font-weight: 650; text-decoration: none; }
+    .catalog-search-controls button { flex: 0 0 auto; min-height: 40px; margin: 6px; padding: 0 20px; border: 0; border-radius: 3px; background: #1d4f9a; color: #fff; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .catalog-search-controls button:hover { background: #172d65; }
+    .catalog-suggestions { position: absolute; z-index: 20; top: calc(100% + 6px); right: 0; left: 0; max-height: min(390px, 65vh); overflow-y: auto; border: 1px solid #dce4ed; border-radius: 5px; background: #fff; box-shadow: 0 16px 38px rgba(19,39,70,.18); }
+    .catalog-suggestions[hidden], .catalog-suggestion[hidden], .catalog-suggestions-empty[hidden] { display: none !important; }
+    .catalog-suggestion { display: flex; align-items: center; gap: 13px; min-height: 76px; padding: 10px 14px; border-bottom: 1px solid #edf1f5; color: inherit; text-decoration: none; transition: background .16s ease; }
+    .catalog-suggestion:last-of-type { border-bottom: 0; }
+    .catalog-suggestion:hover, .catalog-suggestion:focus-visible { outline: 0; background: #f3f7fc; }
+    .catalog-suggestion img { display: block; flex: 0 0 auto; width: 54px; height: 54px; padding: 4px; border: 1px solid #e7ecf2; border-radius: 4px; background: #fff; object-fit: contain; }
+    .catalog-suggestion-copy { display: grid; min-width: 0; gap: 4px; }
+    .catalog-suggestion-copy strong { overflow: hidden; color: #1b2e47; font-size: 13px; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+    .catalog-suggestion-copy small { overflow: hidden; color: #7b899c; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+    .catalog-suggestion-arrow { margin-left: auto; color: #3971c4; font-size: 18px; }
+    .catalog-suggestions-empty { margin: 0; padding: 18px; color: #687486; font-size: 13px; }
+    .catalog-search-help { margin: 8px 0 0; color: #7a8798; font-size: 12px; }
+    .catalog-results { margin: -8px 0 16px; color: #687486; font-size: 13px; }
+    .catalog-results strong { color: #1b2e47; }
     .category-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
     .category-card { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid #e2e8ef; background: #fff; color: inherit; text-decoration: none; transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease; }
     .category-card:hover { transform: translateY(-4px); border-color: #b7cee7; box-shadow: 0 14px 30px rgba(22,52,88,.1); }
@@ -111,6 +144,14 @@
         .catalog-grid, .family-grid, .application-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
     @media (max-width: 700px) {
+        .catalog-search { margin-bottom: 20px; }
+        .catalog-search-controls { min-height: 50px; }
+        .catalog-search-controls input { height: 48px; padding: 0 10px; font-size: 13px; }
+        .catalog-search-controls button { min-height: 38px; padding: 0 12px; font-size: 12px; }
+        .catalog-search-icon { margin-left: 12px; }
+        .catalog-search-help { line-height: 1.5; }
+        .product-breadcrumb-inner { width: calc(100% - 36px); min-height: 42px; gap: 9px; font-size: 12px; }
+        .product-breadcrumb-home-label, .product-breadcrumb-optional { display: none; }
         .product-section-inner { width: calc(100% - 36px); }
         .product-page-banner { min-height: 290px; }
         .product-section-heading { display: block; margin-bottom: 28px; }

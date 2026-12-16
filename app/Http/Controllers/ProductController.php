@@ -16,17 +16,39 @@ class ProductController extends Controller
             ProductCategory::active()->withCount(['products' => fn ($query) => $query->where('is_active', true)])
                 ->orderBy('sort_order')->get()
         );
+        $suggestionProducts = Cache::remember('catalog:product-suggestions:v'.$contentVersion, now()->addMinutes(10), fn () =>
+            Product::active()->with(['category', 'variants' => fn ($query) => $query->where('is_active', true)])
+                ->orderBy('name')->get(['id', 'product_category_id', 'name', 'slug', 'series_code', 'image'])
+        );
         $selectedCategory = $request->query('category');
+        $search = trim((string) $request->query('q', ''));
+        $search = mb_substr($search, 0, 100);
 
-        $cacheKey = 'catalog:products:v'.$contentVersion.':'.($selectedCategory ? 'category:'.sha1($selectedCategory) : 'all');
-        $products = Cache::remember($cacheKey, now()->addMinutes(5), fn () =>
-            Product::active()
+        $productQuery = Product::active()
                 ->with(['category', 'variants' => fn ($query) => $query->where('is_active', true)])
                 ->when($selectedCategory, fn ($query) => $query->whereHas('category', fn ($category) => $category->where('slug', $selectedCategory)))
-                ->orderBy('name')->get()
-        );
+                ->when($search !== '', function ($query) use ($search) {
+                    $term = '%'.$search.'%';
+                    $query->where(function ($matches) use ($term) {
+                        $matches->where('name', 'like', $term)
+                            ->orWhere('slug', 'like', $term)
+                            ->orWhere('series_code', 'like', $term)
+                            ->orWhere('short_description', 'like', $term)
+                            ->orWhere('description', 'like', $term)
+                            ->orWhereHas('category', fn ($category) => $category->where('name', 'like', $term))
+                            ->orWhereHas('variants', fn ($variants) => $variants->where('is_active', true)->where('model_code', 'like', $term));
+                    });
+                })
+                ->orderBy('name');
 
-        return view('product', compact('categories', 'products', 'selectedCategory'));
+        if ($search !== '') {
+            $products = $productQuery->get();
+        } else {
+            $cacheKey = 'catalog:products:v'.$contentVersion.':'.($selectedCategory ? 'category:'.sha1($selectedCategory) : 'all');
+            $products = Cache::remember($cacheKey, now()->addMinutes(5), fn () => $productQuery->get());
+        }
+
+        return view('product', compact('categories', 'products', 'selectedCategory', 'search', 'suggestionProducts'));
     }
 
     public function show(string $slug)

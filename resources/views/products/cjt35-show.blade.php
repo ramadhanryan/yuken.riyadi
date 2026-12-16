@@ -67,6 +67,7 @@
                 <div class="cjt-visual"><img src="{{ $product->image_url }}" alt="Yuken CJT 3.5 MPa series hydraulic cylinder"></div>
         </div>
     </header>
+    @include('products.partials.breadcrumb')
     <main class="product-content">
         <section class="cjt-main">
             <div class="cjt-content">

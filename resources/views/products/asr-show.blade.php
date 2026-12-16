@@ -72,6 +72,7 @@
             <div class="asr-visual"><img src="{{ $product->image_url }}" alt="Yuken ASR Series pump with AC servo motor"></div>
         </div>
     </header>
+    include('products.partials.breadcrumb')
     <main class="product-content">
         <section class="asr-main">
             <div class="asr-content">

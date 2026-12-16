@@ -69,7 +69,7 @@
                 </div>
             </div>
         </header>
-
+        @include('products.partials.breadcrumb')
         <section class="dsg-main" aria-labelledby="dsg-spec-title">
             <div class="dsg-content">
                 <p class="dsg-back"><a href="{{ route('products.index', ['category' => 'solenoid-valves']) }}">&#8592; Back to solenoid valves</a></p>

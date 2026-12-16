@@ -126,6 +126,7 @@
             </div>
         </div>
     </header>
+    @include('products.partials.breadcrumb')
     <main class="product-content">
         <section class="gen-main">
             <div class="gen-content">

@@ -52,6 +52,7 @@
                 <div class="fg-visual"><img src="{{ $product->image_url }}" alt="Yuken FG Series flow control valves"></div>
         </div>
     </header>
+    @include('products.partials.breadcrumb')
     <main class="product-content">
         <section class="fg-main">
             <div class="fg-content">

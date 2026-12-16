@@ -60,6 +60,7 @@
             <div class="pv2r-visual"><img src="{{ $product->image_url }}" alt="Yuken PV2R series single vane pump"></div>
         </div>
     </header>
+    @include('products.partials.breadcrumb')
     <main class="product-content">
         <section class="pv2r-main">
             <div class="pv2r-content">

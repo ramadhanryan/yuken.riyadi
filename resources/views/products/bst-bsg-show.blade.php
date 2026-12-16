@@ -56,6 +56,7 @@
                 <div class="bst-visual"><img src="{{ $product->image_url }}" alt="Yuken BST and BSG pressure control valves"></div>
             </div>
         </header>
+        @include('products.partials.breadcrumb')
         <section class="bst-main">
             <div class="bst-content">
                 <p class="bst-back"><a href="{{ route('products.index', ['category' => 'pressure-control-valves']) }}">← Back to Pressure Control Valves</a></p>

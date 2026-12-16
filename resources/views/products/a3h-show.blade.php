@@ -60,6 +60,7 @@
                 <div class="a3h-visual"><img src="{{ $product->image_url }}" alt="Yuken A3H pump"></div>
         </div>
     </header>
+    @include('products.partials.breadcrumb')
     <main class="product-content">
         <section class="a3h-main">
             <div class="a3h-content">

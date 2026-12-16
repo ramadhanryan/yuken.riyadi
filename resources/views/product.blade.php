@@ -17,7 +17,7 @@
                 <p class="product-banner-copy-text">Browse product families and compare model specifications.</p>
             </div>
         </section>
-        <nav class="breadcrumb" aria-label="Breadcrumb"><div class="breadcrumb-inner"><a href="{{ url('/') }}">Home</a><span aria-hidden="true">›</span><span class="current" aria-current="page">Contact Us</span></div></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><div class="breadcrumb-inner"><a href="{{ url('/') }}">Home</a><span aria-hidden="true">›</span><span class="current" aria-current="page">Products</span></div></nav>
 
         <section class="categories-section" id="categories" aria-labelledby="categories-title">
             <div class="product-section-inner">
@@ -25,12 +25,53 @@
                     <div><p class="product-section-kicker">Product catalogue</p><h2 class="product-section-title" id="categories-title">Product families</h2></div>
                     <p class="product-section-description">Choose a category, then open a product family to review its available models and technical data.</p>
                 </div>
+                <form class="catalog-search" action="{{ route('products.index') }}" method="GET" role="search" aria-label="Search product families">
+                    @if ($selectedCategory)<input type="hidden" name="category" value="{{ $selectedCategory }}">@endif
+                    <label class="catalog-search-label" for="catalog-search-input">Find a product</label>
+                    <div class="catalog-search-controls">
+                        <span class="catalog-search-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        </span>
+                        <input id="catalog-search-input" type="search" name="q" value="{{ $search }}" maxlength="100" placeholder="Search product, series code, or model (e.g. PV2R, DSG-01)" autocomplete="off">
+                        @if ($search)<a class="catalog-search-clear" href="{{ route('products.index', array_filter(['category' => $selectedCategory])) }}#families" aria-label="Clear search">Clear</a>@endif
+                        <button type="submit">Search</button>
+                        <div class="catalog-suggestions" id="catalog-suggestions" role="listbox" aria-label="Product suggestions" hidden>
+                            @foreach ($suggestionProducts as $suggestionProduct)
+                                @php
+                                    $suggestionSearchText = implode(' ', array_filter(array_merge([
+                                        $suggestionProduct->name,
+                                        $suggestionProduct->series_code,
+                                        $suggestionProduct->category?->name,
+                                    ], $suggestionProduct->variants->pluck('model_code')->all())));
+                                @endphp
+                                <a class="catalog-suggestion" role="option" href="{{ route('products.show', $suggestionProduct->slug) }}" data-search-text="{{ \Illuminate\Support\Str::lower($suggestionSearchText) }}">
+                                    <img src="{{ $suggestionProduct->image_url ?: asset('images/smc-logo.png') }}" alt="" loading="lazy">
+                                    <span class="catalog-suggestion-copy">
+                                        <strong>{{ $suggestionProduct->name }}</strong>
+                                        <small>{{ $suggestionProduct->series_code ?: ($suggestionProduct->category?->name ?: 'Yuken product') }}</small>
+                                    </span>
+                                    <!-- <span class="catalog-suggestion-arrow" aria-hidden="true">&#8594;</span> -->
+                                </a>
+                            @endforeach
+                            <p class="catalog-suggestions-empty" hidden>No matching products. Try a different name or model code.</p>
+                        </div>
+                    </div>
+                    <p class="catalog-search-help">Search by product name, series code, category, description, or model code.</p>
+                </form>
                 <nav class="category-filter" aria-label="Filter product families by category">
-                    <a class="category-filter-link{{ $selectedCategory ? '' : ' selected' }}" href="{{ route('products.index') }}#families">All families</a>
+                    <a class="category-filter-link{{ $selectedCategory ? '' : ' selected' }}" href="{{ route('products.index', array_filter(['q' => $search])) }}#families">All families</a>
                     @foreach ($categories as $category)
-                        <a class="category-filter-link{{ $selectedCategory === $category->slug ? ' selected' : '' }}" id="category-{{ $category->slug }}" href="{{ route('products.index', ['category' => $category->slug]) }}#families">{{ $category->name }} <span>{{ $category->products_count }}</span></a>
+                        <a class="category-filter-link{{ $selectedCategory === $category->slug ? ' selected' : '' }}" id="category-{{ $category->slug }}" href="{{ route('products.index', array_filter(['category' => $category->slug, 'q' => $search])) }}#families">{{ $category->name }} <span>{{ $category->products_count }}</span></a>
                     @endforeach
                 </nav>
+
+                <p class="catalog-results" aria-live="polite">
+                    @if ($search)
+                        {{ $products->count() }} {{ \Illuminate\Support\Str::plural('result', $products->count()) }} for <strong>“{{ $search }}”</strong>
+                    @else
+                        Showing {{ $products->count() }} {{ \Illuminate\Support\Str::plural('product family', $products->count()) }}
+                    @endif
+                </p>
 
                 <div class="family-grid" id="families">
                     @forelse ($products as $product)
@@ -52,7 +93,7 @@
                             </div>
                         </article>
                     @empty
-                        <div class="empty-state"><h3>No product families in this category yet</h3><p>More product data will appear here when it is available.</p><a href="{{ route('products.index') }}">View all families</a></div>
+                        <div class="empty-state"><h3>{{ $search ? 'No matching products found' : 'No product families in this category yet' }}</h3><p>{{ $search ? 'Try another product name, series code, category, or model code.' : 'More product data will appear here when it is available.' }}</p>@if ($search)<a href="{{ route('products.index', array_filter(['category' => $selectedCategory])) }}#families">Clear search</a>@else<a href="{{ route('products.index') }}">View all families</a>@endif</div>
                     @endforelse
                 </div>
             </div>
@@ -110,5 +151,62 @@
             </div>
         </footer>
     @include('partials.scripts')
+    <script>
+        (() => {
+            const input = document.getElementById('catalog-search-input');
+            const suggestions = document.getElementById('catalog-suggestions');
+            if (!input || !suggestions) return;
+
+            const options = [...suggestions.querySelectorAll('.catalog-suggestion')];
+            const emptyMessage = suggestions.querySelector('.catalog-suggestions-empty');
+
+            const updateSuggestions = () => {
+                const term = input.value.trim().toLocaleLowerCase();
+                let visibleCount = 0;
+                options.forEach((option) => {
+                    const matches = !term || option.dataset.searchText.includes(term);
+                    option.hidden = !matches;
+                    if (matches) visibleCount++;
+                });
+                emptyMessage.hidden = visibleCount > 0;
+                suggestions.hidden = false;
+            };
+
+            input.addEventListener('focus', updateSuggestions);
+            input.addEventListener('input', updateSuggestions);
+            input.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    suggestions.hidden = true;
+                    return;
+                }
+                if (event.key === 'ArrowDown' && !suggestions.hidden) {
+                    const firstVisible = options.find((option) => !option.hidden);
+                    if (firstVisible) {
+                        event.preventDefault();
+                        firstVisible.focus();
+                    }
+                }
+            });
+            suggestions.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    suggestions.hidden = true;
+                    input.focus();
+                    return;
+                }
+                if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                    const visibleOptions = options.filter((option) => !option.hidden);
+                    const currentIndex = visibleOptions.indexOf(document.activeElement);
+                    const direction = event.key === 'ArrowDown' ? 1 : -1;
+                    const nextIndex = currentIndex + direction;
+                    event.preventDefault();
+                    if (nextIndex < 0) input.focus();
+                    else if (visibleOptions[nextIndex]) visibleOptions[nextIndex].focus();
+                }
+            });
+            document.addEventListener('click', (event) => {
+                if (!event.target.closest('.catalog-search')) suggestions.hidden = true;
+            });
+        })();
+    </script>
 </body>
 </html>

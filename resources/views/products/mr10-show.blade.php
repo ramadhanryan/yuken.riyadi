@@ -53,6 +53,7 @@
                 <div class="mr10-visual"><img src="{{ $product->image_url }}" alt="Yuken MR-10 hydraulic module"></div>
             </div>
         </header>
+        @include('products.partials.breadcrumb')
         <section class="mr10-main">
             <div class="mr10-content">
                 <p class="mr10-back"><a href="{{ route('products.index', ['category' => 'modules']) }}">← Back to Modules</a></p>
