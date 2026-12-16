@@ -6,6 +6,14 @@
     .footer-logo-smc { display: block; width: 248px; height: auto; }
     .footer-logo-ryd { display: block; width: 112px; height: auto; }
     .footer-text { max-width: 320px; margin: 0; color: rgba(89,85,85,.88); font-size: 14px; line-height: 1.8; }
+    .footer-socials { display: grid; gap: 10px; }
+    .footer-socials-title { margin: 0; color: #33445d; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .footer-social-links { display: flex; align-items: center; gap: 12px; }
+    .footer-social-link { display: grid; width: 46px; height: 46px; place-items: center; border: 1px solid #dce5f0; border-radius: 50%; background: #f3f7fc; color: #24477d; transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease; }
+    .footer-social-link:hover { transform: translateY(-2px); border-color: #24477d; background: #24477d; color: #fff; }
+    .footer-social-link:focus-visible { outline: 3px solid rgba(36,71,125,.28); outline-offset: 3px; }
+    .footer-social-link svg { display: block; width: 19px; height: 19px; }
+    .youtube-icon svg{ display: block; width: 26px; height: 26px; }
     .footer-heading { margin: 0 0 16px; color: #000; font-size: 13px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
     .footer-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
     .footer-list a { color: rgba(89,85,85,.88); text-decoration: none; font-size: 14px; transition: color .2s; }
