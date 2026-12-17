@@ -12,7 +12,12 @@
     @include('partials.navbar')
     <main>
         <section class="page-banner" aria-labelledby="page-title"><h1 id="page-title">Contact Us</h1></section>
-        <nav class="breadcrumb" aria-label="Breadcrumb"><div class="breadcrumb-inner"><a href="{{ url('/') }}">Home</a><span aria-hidden="true">›</span><span class="current" aria-current="page">Contact Us</span></div></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><div class="breadcrumb-inner"><a class="breadcrumb-home" href="{{ url('/') }}" aria-label="Home">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="breadcrumb-home-label">Home</span>
+        </a><span class="breadcrumb-separator" aria-hidden="true">/</span><span class="breadcrumb-current" aria-current="page">Contact Us</span></div></nav>
         <section class="contact-section" aria-label="Office contact details and location">
             <div class="contact-card">
                 <div class="contact-details">

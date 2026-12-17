@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $application->name }} | Applications</title>
     @include('partials.styles-product')
+    @include('partials.footer-styles')
     <style>
         .application-product-group { margin-top: 38px; }
         .application-product-group + .application-product-group { margin-top: 54px; }
@@ -24,6 +25,7 @@
                 <p class="product-banner-copy-text">{{ $application->description ?: 'Product families currently associated with this industry.' }} {{ $products->count() }} related {{ \Illuminate\Support\Str::plural('family', $products->count()) }}.</p>
             </div>
         </section>
+        @include('products.partials.breadcrumb-applications')
         <section class="categories-section">
             <div class="product-section-inner">
                 <p><a class="text-link" href="{{ route('applications.index') }}">← All applications</a></p>

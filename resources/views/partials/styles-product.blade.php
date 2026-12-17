@@ -7,20 +7,28 @@
     .product-page-banner::before { position: absolute; z-index: -1; top: -180px; right: -80px; width: 520px; height: 520px; content: ""; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; box-shadow: 0 0 0 42px rgba(255,255,255,.05), 0 0 0 92px rgba(255,255,255,.035); }
     .product-banner-copy { width: min(1180px, 100%); margin: auto; color: #fff; }
     .product-banner-kicker { margin: 0 0 14px; color: #b9d5ff; font-size: 11px; font-weight: 750; letter-spacing: .18em; text-transform: uppercase; }
-    .product-banner-title { max-width: 720px; margin: 0; font-size: clamp(40px, 6vw, 68px); line-height: 1.02; letter-spacing: -.055em; }
+    .product-banner-title { max-width: 720px; font-weight: 400; margin: 0; font-size: clamp(40px, 6vw, 68px); line-height: 1.02; letter-spacing: -.055em; }
     .product-banner-copy-text { max-width: 560px; margin: 20px 0 0; color: #dce8ff; font-size: 16px; line-height: 1.7; }
     .breadcrumb { min-height: 42px; background: #2d49a1; color: #fff; }
         .breadcrumb-inner { width: min(1248px, calc(100% - 48px)); min-height: 42px; margin: auto; display: flex; align-items: center; gap: 20px; font-size: 14px; font-weight: 650; }
         .breadcrumb a { text-decoration: none; }
         .breadcrumb .current { color: #b5c5fa; }
-    .product-breadcrumb { position: relative; z-index: 1; border-bottom: 1px solid rgba(255,255,255,.12); background: #2d49a1; color: #fff; }
+    /* .product-breadcrumb { position: relative; z-index: 1; border-bottom: 1px solid rgba(255,255,255,.12); background: #2d49a1; color: #fff; }
     .product-breadcrumb-inner { display: flex; align-items: center; gap: 11px; width: min(1180px, calc(100% - 48px)); min-height: 48px; margin: auto; font-size: 13px; }
     .product-breadcrumb a { color: #e5edff; text-decoration: none; transition: color .18s ease; }
     .product-breadcrumb a:hover { color: #fff; }
     .product-breadcrumb-separator { color: #9eafe0; }
     .product-breadcrumb-current { min-width: 0; overflow: hidden; color: #fff; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
     .product-breadcrumb-home { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 7px; }
-    .product-breadcrumb-home svg { width: 16px; height: 16px; }
+    .product-breadcrumb-home svg { width: 16px; height: 16px; } */
+    .product-breadcrumb, .application-breadcrumb { position: relative; z-index: 1; border-bottom: 1px solid rgba(255,255,255,.12); background: #2d49a1; color: #fff; }
+    .product-breadcrumb-inner, .application-breadcrumb-inner { display: flex; align-items: center; gap: 11px; width: min(1180px, calc(100% - 48px)); min-height: 48px; margin: auto; font-size: 13px; }
+    .product-breadcrumb a, .application-breadcrumb a { color: #e5edff; text-decoration: none; transition: color .18s ease; }
+    .product-breadcrumb a:hover, .application-breadcrumb a:hover { color: #fff; }
+    .product-breadcrumb-separator, .application-breadcrumb-separator { color: #9eafe0; }
+    .product-breadcrumb-current, .application-breadcrumb-current { min-width: 0; overflow: hidden; color: #fff; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+    .product-breadcrumb-home, .application-breadcrumb-home { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 7px; }
+    .product-breadcrumb-home svg, .application-breadcrumb-home svg { width: 16px; height: 16px; }
     .product-content { background: #f5f7fa; }
     .product-section-inner { width: min(1180px, calc(100% - 48px)); margin: auto; }
     .categories-section { padding: 96px 0 106px; background: #fafafa; scroll-margin-top: 78px; }
@@ -152,6 +160,8 @@
         .catalog-search-help { line-height: 1.5; }
         .product-breadcrumb-inner { width: calc(100% - 36px); min-height: 42px; gap: 9px; font-size: 12px; }
         .product-breadcrumb-home-label, .product-breadcrumb-optional { display: none; }
+        .application-breadcrumb-inner { width: calc(100% - 36px); min-height: 42px; gap: 9px; font-size: 12px; }
+        .application-breadcrumb-home-label, .application-breadcrumb-optional { display: none; }
         .product-section-inner { width: calc(100% - 36px); }
         .product-page-banner { min-height: 290px; }
         .product-section-heading { display: block; margin-bottom: 28px; }

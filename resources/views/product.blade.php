@@ -18,7 +18,12 @@
                 <p class="product-banner-copy-text">Browse product families and compare model specifications.</p>
             </div>
         </section>
-        <nav class="breadcrumb" aria-label="Breadcrumb"><div class="breadcrumb-inner"><a href="{{ url('/') }}">Home</a><span aria-hidden="true">›</span><span class="current" aria-current="page">Products</span></div></nav>
+        <nav class="product-breadcrumb" aria-label="Breadcrumb"><div class="product-breadcrumb-inner"><a class="product-breadcrumb-home" href="{{ url('/') }}" aria-label="Home">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="product-breadcrumb-home-label">Home</span>
+        </a><span class="product-breadcrumb-separator" aria-hidden="true">/</span><span class="product-breadcrumb-current" aria-current="page">Products</span></div></nav>
 
         <section class="categories-section" id="categories" aria-labelledby="categories-title">
             <div class="product-section-inner">

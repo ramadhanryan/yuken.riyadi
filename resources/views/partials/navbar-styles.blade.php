@@ -17,7 +17,11 @@
         .nav-chevron { width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s; }
         .nav-item.open .nav-chevron { transform: rotate(225deg) translate(-1px, -1px); }
         .mega-menu { position: absolute; top: 100%; right: 0; left: 0; z-index: 12; visibility: hidden; padding: 0 24px; border-top: 1px solid #edf0f4; background: #fff; box-shadow: 0 22px 40px rgba(17,39,69,.13); opacity: 0; transform: translateY(9px); transition: opacity .2s, transform .2s, visibility .2s; }
-        .nav-item.open .mega-menu, .nav-item:hover .mega-menu, .nav-item:focus-within .mega-menu { visibility: visible; opacity: 1; transform: translateY(0); }
+        .nav-item.open .mega-menu { visibility: visible; opacity: 1; transform: translateY(0); }
+        @media (hover: hover) and (min-width: 799px) {
+            .nav-item:hover .mega-menu, .nav-item:focus-within .mega-menu { visibility: visible; opacity: 1; transform: translateY(0); }
+            .nav-item:hover .nav-chevron, .nav-item:focus-within .nav-chevron { transform: rotate(225deg) translate(-1px,-1px); }
+        }
         .mega-content { display: grid; width: min(1200px,100%); margin: auto; padding: 30px 0 34px; }
         .mega-products-content { grid-template-columns: minmax(210px,.75fr) minmax(0,2fr); align-items: start; gap: 42px; }
         .mega-intro-kicker { margin: 0 0 9px; color: #1769c2; font-size: 10px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
@@ -45,8 +49,7 @@
         .menu-toggle[aria-expanded="true"] span:nth-child(1) { top: 20px; transform: rotate(45deg); }
         .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; transform: translateX(-5px); }
         .menu-toggle[aria-expanded="true"] span:nth-child(3) { top: 20px; transform: rotate(-45deg); }
-        @media (min-width: 701px) { .nav-item:hover .nav-chevron, .nav-item:focus-within .nav-chevron { transform: rotate(225deg) translate(-1px,-1px); } }
-        @media (max-width: 700px) {
+        @media (max-width: 798px) {
             .nav-inner { width: calc(100% - 36px); }
             .smc-logo { width: min(222px,56vw); height: 31px; }.riyadi-logo { width: 82px; }
             .menu-toggle { display: block; }

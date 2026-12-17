@@ -51,7 +51,7 @@
     navItems.forEach(item => {
         const trigger = item.querySelector('.nav-trigger');
         trigger.addEventListener('click', event => {
-            if (window.matchMedia('(max-width: 700px)').matches && trigger.tagName === 'A') {
+            if (window.matchMedia('(max-width: 798px)').matches && trigger.tagName === 'A') {
                 event.preventDefault();
             }
             const shouldOpen = !item.classList.contains('open');
@@ -62,14 +62,14 @@
             }
         });
         item.addEventListener('mouseenter', () => {
-            if (window.matchMedia('(min-width: 701px)').matches) {
+            if (window.matchMedia('(hover: hover) and (min-width: 799px)').matches) {
                 navItems.forEach(closeNavItem);
                 item.classList.add('open');
                 trigger.setAttribute('aria-expanded', 'true');
             }
         });
         item.addEventListener('mouseleave', () => {
-            if (window.matchMedia('(min-width: 701px)').matches && !item.contains(document.activeElement)) {
+            if (window.matchMedia('(hover: hover) and (min-width: 799px)').matches && !item.contains(document.activeElement)) {
                 closeNavItem(item);
             }
         });

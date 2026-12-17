@@ -18,13 +18,13 @@
                     <div class="mega-content mega-products-content">
                         <div class="mega-intro"><p class="mega-intro-kicker">Yuken product range</p><h2 class="mega-intro-title">Hydraulic control, built for precision.</h2><p class="mega-intro-copy">Explore pumps, valves, and components for dependable hydraulic systems.</p><a class="mega-all-link" href="{{ url('/product') }}#categories">View all products <span aria-hidden="true">&#8594;</span></a></div>
                         <div class="mega-products-list" aria-label="Product categories">
-                            <a class="mega-product-link" href="{{ url('/product') }}#category-linear-servo-valves"><span class="mega-product-number">01</span><span class="mega-product-name">Linear Servo Valves</span></a>
-                            <a class="mega-product-link" href="{{ url('/product') }}#category-hydraulic-cylinders"><span class="mega-product-number">02</span><span class="mega-product-name">Hydraulic Cylinders</span></a>
-                            <a class="mega-product-link" href="{{ url('/product') }}#category-flow-controls"><span class="mega-product-number">03</span><span class="mega-product-name">Flow Controls</span></a>
-                            <a class="mega-product-link" href="{{ url('/product') }}#category-modules"><span class="mega-product-number">04</span><span class="mega-product-name">Modules</span></a>
-                            <a class="mega-product-link" href="{{ url('/product') }}#category-pressure-control-valves"><span class="mega-product-number">05</span><span class="mega-product-name">Pressure Control Valves</span></a>
-                            <a class="mega-product-link" href="{{ url('/product') }}#category-pumps"><span class="mega-product-number">06</span><span class="mega-product-name">Pumps</span></a>
-                            <a class="mega-product-link" href="{{ url('/product') }}#category-solenoid-valves"><span class="mega-product-number">07</span><span class="mega-product-name">Solenoid Valves</span></a>
+                            <a class="mega-product-link" href="{{ route('products.index', ['category' => 'linear-servo-valves']) }}#families"><span class="mega-product-number">01</span><span class="mega-product-name">Linear Servo Valves</span></a>
+                            <a class="mega-product-link" href="{{ route('products.index', ['category' => 'hydraulic-cylinders']) }}#families"><span class="mega-product-number">02</span><span class="mega-product-name">Hydraulic Cylinders</span></a>
+                            <a class="mega-product-link" href="{{ route('products.index', ['category' => 'flow-controls']) }}#families"><span class="mega-product-number">03</span><span class="mega-product-name">Flow Controls</span></a>
+                            <a class="mega-product-link" href="{{ route('products.index', ['category' => 'modules']) }}#families"><span class="mega-product-number">04</span><span class="mega-product-name">Modules</span></a>
+                            <a class="mega-product-link" href="{{ route('products.index', ['category' => 'pressure-control-valves']) }}#families"><span class="mega-product-number">05</span><span class="mega-product-name">Pressure Control Valves</span></a>
+                            <a class="mega-product-link" href="{{ route('products.index', ['category' => 'pumps']) }}#families"><span class="mega-product-number">06</span><span class="mega-product-name">Pumps</span></a>
+                            <a class="mega-product-link" href="{{ route('products.index', ['category' => 'solenoid-valves']) }}#families"><span class="mega-product-number">07</span><span class="mega-product-name">Solenoid Valves</span></a>
                         </div>
                     </div>
                 </div>

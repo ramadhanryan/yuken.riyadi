@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Applications | Yuken</title>
     @include('partials.styles-product')
+    @include('partials.footer-styles')
 </head>
 <body>
     @include('partials.navbar')
@@ -16,6 +17,7 @@
                 <p class="product-banner-copy-text">Explore application areas and related product families.</p>
             </div>
         </section>
+        @include('products.partials.breadcrumb-applications')
         <section class="categories-section">
             <div class="product-section-inner">
                 <div class="application-grid">

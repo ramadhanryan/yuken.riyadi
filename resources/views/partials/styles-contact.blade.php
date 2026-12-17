@@ -8,9 +8,14 @@
         .page-banner::after { position: absolute; z-index: -1; inset: 0; content: ""; background: linear-gradient(90deg, rgba(245,250,255,.18), transparent 55%, rgba(24,82,145,.10)); }
         .page-banner h1 { margin: 0; color: #fff; font-size: clamp(36px, 4vw, 48px); text-align: center; font-weight: 750; letter-spacing: -.025em; text-shadow: 0 3px 8px rgba(30,65,105,.3); }
         .breadcrumb { min-height: 42px; background: #2d49a1; color: #fff; }
-        .breadcrumb-inner { width: min(1248px, calc(100% - 48px)); min-height: 42px; margin: auto; display: flex; align-items: center; gap: 20px; font-size: 14px; font-weight: 650; }
-        .breadcrumb a { text-decoration: none; }
-        .breadcrumb .current { color: #b5c5fa; }
+        .breadcrumb { position: relative; z-index: 1; border-bottom: 1px solid rgba(255,255,255,.12); background: #2d49a1; color: #fff; }
+    .breadcrumb-inner { display: flex; align-items: center; gap: 11px; width: min(1180px, calc(100% - 48px)); min-height: 48px; margin: auto; font-size: 13px; }
+    .breadcrumb a { color: #e5edff; text-decoration: none; transition: color .18s ease; }
+    .breadcrumb a:hover { color: #fff; }
+    .breadcrumb-separator { color: #9eafe0; }
+    .breadcrumb-current { min-width: 0; overflow: hidden; color: #fff; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+    .breadcrumb-home { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 7px; }
+    .breadcrumb-home svg { width: 16px; height: 16px; }
         .contact-section { position: relative; isolation: isolate; overflow: hidden; padding: 106px 24px 120px; background: #f1f3f5; }
         .contact-section::before { position: absolute; z-index: -1; inset: 0; content: ""; background: radial-gradient(circle at 12% 22%, #d9dde100 0 0px, transparent 117px), radial-gradient(circle at 87% 16%, #dbdee169 0 400px, transparent 169px), radial-gradient(circle at 91% 88%, #d9dde100 0 0px, transparent 125px), radial-gradient(circle at 16% 94%, #d9dde100 0 0px, transparent 79px); }
         .contact-section::after { position: absolute; z-index: -1; top: 37%; left: 48%; width: 230px; height: 230px; content: ""; background: #d9dde1; border-radius: 50%; transform: translate(-50%, -50%); }
