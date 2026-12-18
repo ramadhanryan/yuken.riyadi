@@ -41,7 +41,7 @@
         pointer-events: none;
         transition: opacity .22s ease, transform .22s ease;
     }
-    .wa-cta:hover .wa-cta-label,
+    .wa-cta-button:hover + .wa-cta-label,
     .wa-cta-button:focus-visible + .wa-cta-label {
         opacity: 1;
         transform: translateX(0);
