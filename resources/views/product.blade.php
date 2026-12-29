@@ -181,6 +181,12 @@
 
             const options = [...suggestions.querySelectorAll('.catalog-suggestion')];
             const emptyMessage = suggestions.querySelector('.catalog-suggestions-empty');
+            const searchForm = input.closest('.catalog-search');
+
+            const closeSuggestions = () => {
+                suggestions.hidden = true;
+                searchForm?.classList.remove('is-suggesting');
+            };
 
             const updateSuggestions = () => {
                 const term = input.value.trim().toLocaleLowerCase();
@@ -192,13 +198,14 @@
                 });
                 emptyMessage.hidden = visibleCount > 0;
                 suggestions.hidden = false;
+                searchForm?.classList.add('is-suggesting');
             };
 
             input.addEventListener('focus', updateSuggestions);
             input.addEventListener('input', updateSuggestions);
             input.addEventListener('keydown', (event) => {
                 if (event.key === 'Escape') {
-                    suggestions.hidden = true;
+                    closeSuggestions();
                     return;
                 }
                 if (event.key === 'ArrowDown' && !suggestions.hidden) {
@@ -211,7 +218,7 @@
             });
             suggestions.addEventListener('keydown', (event) => {
                 if (event.key === 'Escape') {
-                    suggestions.hidden = true;
+                    closeSuggestions();
                     input.focus();
                     return;
                 }
@@ -226,7 +233,7 @@
                 }
             });
             document.addEventListener('click', (event) => {
-                if (!event.target.closest('.catalog-search')) suggestions.hidden = true;
+                if (!event.target.closest('.catalog-search')) closeSuggestions();
             });
         })();
     </script>

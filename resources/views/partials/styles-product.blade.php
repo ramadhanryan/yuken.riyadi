@@ -38,6 +38,7 @@
     .product-section-title-compact { font-size: 28px; }
     .product-section-description { max-width: 425px; margin: 0 0 4px; color: #637287; font-size: 15px; line-height: 1.75; }
     .catalog-search { margin: 0 0 25px; }
+    .catalog-search.is-suggesting { position: sticky; top: 12px; z-index: 30; margin: 0 -10px 25px; padding: 10px; border-radius: 7px; background: rgba(250,250,250,.97); box-shadow: 0 8px 22px rgba(19,39,70,.08); }
     .catalog-search-label { display: block; margin-bottom: 9px; color: #1b2e47; font-size: 13px; font-weight: 700; }
     .catalog-search-controls { position: relative; display: flex; align-items: center; min-height: 54px; border: 1px solid #d7e0ea; border-radius: 5px; background: #fff; box-shadow: 0 5px 16px rgba(30,47,73,.045); }
     .catalog-search-icon { display: inline-flex; flex: 0 0 auto; margin-left: 16px; color: #718198; }
