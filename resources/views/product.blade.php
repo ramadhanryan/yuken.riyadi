@@ -182,13 +182,52 @@
             const options = [...suggestions.querySelectorAll('.catalog-suggestion')];
             const emptyMessage = suggestions.querySelector('.catalog-suggestions-empty');
             const searchForm = input.closest('.catalog-search');
+            let searchOrigin = 0;
+            let searchSpacer = null;
+
+            const syncSearchPosition = () => {
+                if (!searchForm || suggestions.hidden) return;
+                const shouldFix = window.scrollY + 90 >= searchOrigin;
+                if (shouldFix && !searchForm.classList.contains('is-fixed')) {
+                    const rect = searchForm.getBoundingClientRect();
+                    const styles = window.getComputedStyle(searchForm);
+                    searchSpacer = document.createElement('div');
+                    searchSpacer.className = 'catalog-search-spacer';
+                    searchSpacer.style.height = `${rect.height}px`;
+                    searchSpacer.style.marginBottom = styles.marginBottom;
+                    searchForm.before(searchSpacer);
+                    searchForm.classList.add('is-fixed');
+                    searchForm.style.left = `${rect.left}px`;
+                    searchForm.style.width = `${rect.width}px`;
+                } else if (!shouldFix && searchForm.classList.contains('is-fixed')) {
+                    searchForm.classList.remove('is-fixed');
+                    searchForm.style.removeProperty('left');
+                    searchForm.style.removeProperty('width');
+                    searchSpacer?.remove();
+                    searchSpacer = null;
+                } else if (searchForm.classList.contains('is-fixed')) {
+                    const rect = searchSpacer?.getBoundingClientRect();
+                    if (rect) {
+                        searchForm.style.left = `${rect.left}px`;
+                        searchForm.style.width = `${rect.width}px`;
+                    }
+                }
+            };
 
             const closeSuggestions = () => {
                 suggestions.hidden = true;
                 searchForm?.classList.remove('is-suggesting');
+                searchForm?.classList.remove('is-fixed');
+                searchForm?.style.removeProperty('left');
+                searchForm?.style.removeProperty('width');
+                searchSpacer?.remove();
+                searchSpacer = null;
+                document.body.classList.remove('catalog-search-active');
             };
 
             const updateSuggestions = () => {
+                const wasClosed = suggestions.hidden;
+                if (wasClosed) searchOrigin = searchForm.getBoundingClientRect().top + window.scrollY;
                 const term = input.value.trim().toLocaleLowerCase();
                 let visibleCount = 0;
                 options.forEach((option) => {
@@ -199,6 +238,8 @@
                 emptyMessage.hidden = visibleCount > 0;
                 suggestions.hidden = false;
                 searchForm?.classList.add('is-suggesting');
+                document.body.classList.add('catalog-search-active');
+                syncSearchPosition();
             };
 
             input.addEventListener('focus', updateSuggestions);
@@ -235,6 +276,8 @@
             document.addEventListener('click', (event) => {
                 if (!event.target.closest('.catalog-search')) closeSuggestions();
             });
+            window.addEventListener('scroll', syncSearchPosition, { passive: true });
+            window.addEventListener('resize', syncSearchPosition);
         })();
     </script>
 </body>

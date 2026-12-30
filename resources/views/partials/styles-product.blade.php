@@ -2,6 +2,7 @@
     :root { --product-navy: #172d65; --product-blue: #2948a2; --product-ink: #17243a; --product-muted: #687486; }
     * { box-sizing: border-box; }
     body { margin: 0; color: var(--product-ink); font-family: Inter, "Segoe UI", Arial, sans-serif; }
+    body.catalog-search-active::after { position: fixed; z-index: 8; inset: 0; content: ""; background: rgba(12,24,42,.42); pointer-events: none; }
     a { color: inherit; }
     .product-page-banner { position: relative; display: grid; min-height: 330px; overflow: hidden; place-items: center; isolation: isolate; padding: 78px 24px 40px; background: linear-gradient(120deg, #172d65, #2948a2 55%, #4f75c7); }
     .product-page-banner::before { position: absolute; z-index: -1; top: -180px; right: -80px; width: 520px; height: 520px; content: ""; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; box-shadow: 0 0 0 42px rgba(255,255,255,.05), 0 0 0 92px rgba(255,255,255,.035); }
@@ -38,7 +39,10 @@
     .product-section-title-compact { font-size: 28px; }
     .product-section-description { max-width: 425px; margin: 0 0 4px; color: #637287; font-size: 15px; line-height: 1.75; }
     .catalog-search { margin: 0 0 25px; }
-    .catalog-search.is-suggesting { position: sticky; top: 12px; z-index: 30; margin: 0 -10px 25px; padding: 10px; border-radius: 7px; background: rgba(250,250,250,.97); box-shadow: 0 8px 22px rgba(19,39,70,.08); }
+    .catalog-search.is-suggesting { position: sticky; top: 90px; z-index: 9; background: transparent; }
+    .catalog-search.is-suggesting::before { position: absolute; z-index: -1; inset: -10px; border-radius: 8px; content: ""; background: #fafafa; box-shadow: 0 10px 28px rgba(19,39,70,.16); pointer-events: none; }
+    .catalog-search.is-fixed { position: fixed; top: 90px; z-index: 11; margin: 0; }
+    .catalog-search-spacer { visibility: hidden; pointer-events: none; }
     .catalog-search-label { display: block; margin-bottom: 9px; color: #1b2e47; font-size: 13px; font-weight: 700; }
     .catalog-search-controls { position: relative; display: flex; align-items: center; min-height: 54px; border: 1px solid #d7e0ea; border-radius: 5px; background: #fff; box-shadow: 0 5px 16px rgba(30,47,73,.045); }
     .catalog-search-icon { display: inline-flex; flex: 0 0 auto; margin-left: 16px; color: #718198; }
